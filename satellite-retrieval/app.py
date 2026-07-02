@@ -6,6 +6,7 @@ image, embedding it, and retrieving similar tiles from the opposite modality.
 
 import json
 import os
+import runpy
 import tempfile
 from pathlib import Path
 
@@ -29,6 +30,24 @@ st.set_page_config(
 
 OPTICAL_META_PATH = os.path.join("data", "index", "optical_meta.json")
 SAR_META_PATH = os.path.join("data", "index", "sar_meta.json")
+INDEX_DIR = os.path.join("data", "index")
+
+
+def _bootstrap_demo_assets() -> None:
+    """Generate the synthetic dataset and build indexes if they are missing."""
+
+    if os.path.exists(OPTICAL_META_PATH) and os.path.exists(SAR_META_PATH):
+        return
+
+    os.makedirs(INDEX_DIR, exist_ok=True)
+    os.makedirs(os.path.join("data", "optical"), exist_ok=True)
+    os.makedirs(os.path.join("data", "sar"), exist_ok=True)
+
+    runpy.run_module("scripts.generate_dummy_data", run_name="__main__")
+    runpy.run_module("src.build_index", run_name="__main__")
+
+
+_bootstrap_demo_assets()
 
 
 def _load_meta(meta_path: str) -> list[dict]:
