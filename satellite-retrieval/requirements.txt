@@ -1,0 +1,12 @@
+rasterio
+numpy
+torch
+torchvision
+faiss-cpu
+streamlit
+Pillow
+scikit-learn
+tifffile
+
+
+
