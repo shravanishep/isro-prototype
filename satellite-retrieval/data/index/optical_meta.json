@@ -1,0 +1,242 @@
+[
+  {
+    "id": 0,
+    "filepath": "data/optical\\agriculture_00_opt.tif",
+    "modality": "optical",
+    "tile_name": "agriculture_00_opt"
+  },
+  {
+    "id": 1,
+    "filepath": "data/optical\\agriculture_01_opt.tif",
+    "modality": "optical",
+    "tile_name": "agriculture_01_opt"
+  },
+  {
+    "id": 2,
+    "filepath": "data/optical\\agriculture_02_opt.tif",
+    "modality": "optical",
+    "tile_name": "agriculture_02_opt"
+  },
+  {
+    "id": 3,
+    "filepath": "data/optical\\agriculture_03_opt.tif",
+    "modality": "optical",
+    "tile_name": "agriculture_03_opt"
+  },
+  {
+    "id": 4,
+    "filepath": "data/optical\\agriculture_04_opt.tif",
+    "modality": "optical",
+    "tile_name": "agriculture_04_opt"
+  },
+  {
+    "id": 5,
+    "filepath": "data/optical\\agriculture_05_opt.tif",
+    "modality": "optical",
+    "tile_name": "agriculture_05_opt"
+  },
+  {
+    "id": 6,
+    "filepath": "data/optical\\agriculture_06_opt.tif",
+    "modality": "optical",
+    "tile_name": "agriculture_06_opt"
+  },
+  {
+    "id": 7,
+    "filepath": "data/optical\\agriculture_07_opt.tif",
+    "modality": "optical",
+    "tile_name": "agriculture_07_opt"
+  },
+  {
+    "id": 8,
+    "filepath": "data/optical\\barren_00_opt.tif",
+    "modality": "optical",
+    "tile_name": "barren_00_opt"
+  },
+  {
+    "id": 9,
+    "filepath": "data/optical\\barren_01_opt.tif",
+    "modality": "optical",
+    "tile_name": "barren_01_opt"
+  },
+  {
+    "id": 10,
+    "filepath": "data/optical\\barren_02_opt.tif",
+    "modality": "optical",
+    "tile_name": "barren_02_opt"
+  },
+  {
+    "id": 11,
+    "filepath": "data/optical\\barren_03_opt.tif",
+    "modality": "optical",
+    "tile_name": "barren_03_opt"
+  },
+  {
+    "id": 12,
+    "filepath": "data/optical\\barren_04_opt.tif",
+    "modality": "optical",
+    "tile_name": "barren_04_opt"
+  },
+  {
+    "id": 13,
+    "filepath": "data/optical\\barren_05_opt.tif",
+    "modality": "optical",
+    "tile_name": "barren_05_opt"
+  },
+  {
+    "id": 14,
+    "filepath": "data/optical\\barren_06_opt.tif",
+    "modality": "optical",
+    "tile_name": "barren_06_opt"
+  },
+  {
+    "id": 15,
+    "filepath": "data/optical\\barren_07_opt.tif",
+    "modality": "optical",
+    "tile_name": "barren_07_opt"
+  },
+  {
+    "id": 16,
+    "filepath": "data/optical\\forest_00_opt.tif",
+    "modality": "optical",
+    "tile_name": "forest_00_opt"
+  },
+  {
+    "id": 17,
+    "filepath": "data/optical\\forest_01_opt.tif",
+    "modality": "optical",
+    "tile_name": "forest_01_opt"
+  },
+  {
+    "id": 18,
+    "filepath": "data/optical\\forest_02_opt.tif",
+    "modality": "optical",
+    "tile_name": "forest_02_opt"
+  },
+  {
+    "id": 19,
+    "filepath": "data/optical\\forest_03_opt.tif",
+    "modality": "optical",
+    "tile_name": "forest_03_opt"
+  },
+  {
+    "id": 20,
+    "filepath": "data/optical\\forest_04_opt.tif",
+    "modality": "optical",
+    "tile_name": "forest_04_opt"
+  },
+  {
+    "id": 21,
+    "filepath": "data/optical\\forest_05_opt.tif",
+    "modality": "optical",
+    "tile_name": "forest_05_opt"
+  },
+  {
+    "id": 22,
+    "filepath": "data/optical\\forest_06_opt.tif",
+    "modality": "optical",
+    "tile_name": "forest_06_opt"
+  },
+  {
+    "id": 23,
+    "filepath": "data/optical\\forest_07_opt.tif",
+    "modality": "optical",
+    "tile_name": "forest_07_opt"
+  },
+  {
+    "id": 24,
+    "filepath": "data/optical\\urban_00_opt.tif",
+    "modality": "optical",
+    "tile_name": "urban_00_opt"
+  },
+  {
+    "id": 25,
+    "filepath": "data/optical\\urban_01_opt.tif",
+    "modality": "optical",
+    "tile_name": "urban_01_opt"
+  },
+  {
+    "id": 26,
+    "filepath": "data/optical\\urban_02_opt.tif",
+    "modality": "optical",
+    "tile_name": "urban_02_opt"
+  },
+  {
+    "id": 27,
+    "filepath": "data/optical\\urban_03_opt.tif",
+    "modality": "optical",
+    "tile_name": "urban_03_opt"
+  },
+  {
+    "id": 28,
+    "filepath": "data/optical\\urban_04_opt.tif",
+    "modality": "optical",
+    "tile_name": "urban_04_opt"
+  },
+  {
+    "id": 29,
+    "filepath": "data/optical\\urban_05_opt.tif",
+    "modality": "optical",
+    "tile_name": "urban_05_opt"
+  },
+  {
+    "id": 30,
+    "filepath": "data/optical\\urban_06_opt.tif",
+    "modality": "optical",
+    "tile_name": "urban_06_opt"
+  },
+  {
+    "id": 31,
+    "filepath": "data/optical\\urban_07_opt.tif",
+    "modality": "optical",
+    "tile_name": "urban_07_opt"
+  },
+  {
+    "id": 32,
+    "filepath": "data/optical\\water_00_opt.tif",
+    "modality": "optical",
+    "tile_name": "water_00_opt"
+  },
+  {
+    "id": 33,
+    "filepath": "data/optical\\water_01_opt.tif",
+    "modality": "optical",
+    "tile_name": "water_01_opt"
+  },
+  {
+    "id": 34,
+    "filepath": "data/optical\\water_02_opt.tif",
+    "modality": "optical",
+    "tile_name": "water_02_opt"
+  },
+  {
+    "id": 35,
+    "filepath": "data/optical\\water_03_opt.tif",
+    "modality": "optical",
+    "tile_name": "water_03_opt"
+  },
+  {
+    "id": 36,
+    "filepath": "data/optical\\water_04_opt.tif",
+    "modality": "optical",
+    "tile_name": "water_04_opt"
+  },
+  {
+    "id": 37,
+    "filepath": "data/optical\\water_05_opt.tif",
+    "modality": "optical",
+    "tile_name": "water_05_opt"
+  },
+  {
+    "id": 38,
+    "filepath": "data/optical\\water_06_opt.tif",
+    "modality": "optical",
+    "tile_name": "water_06_opt"
+  },
+  {
+    "id": 39,
+    "filepath": "data/optical\\water_07_opt.tif",
+    "modality": "optical",
+    "tile_name": "water_07_opt"
+  }
+]

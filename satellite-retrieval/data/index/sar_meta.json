@@ -1,0 +1,242 @@
+[
+  {
+    "id": 0,
+    "filepath": "data/sar\\agriculture_00_sar.tif",
+    "modality": "sar",
+    "tile_name": "agriculture_00_sar"
+  },
+  {
+    "id": 1,
+    "filepath": "data/sar\\agriculture_01_sar.tif",
+    "modality": "sar",
+    "tile_name": "agriculture_01_sar"
+  },
+  {
+    "id": 2,
+    "filepath": "data/sar\\agriculture_02_sar.tif",
+    "modality": "sar",
+    "tile_name": "agriculture_02_sar"
+  },
+  {
+    "id": 3,
+    "filepath": "data/sar\\agriculture_03_sar.tif",
+    "modality": "sar",
+    "tile_name": "agriculture_03_sar"
+  },
+  {
+    "id": 4,
+    "filepath": "data/sar\\agriculture_04_sar.tif",
+    "modality": "sar",
+    "tile_name": "agriculture_04_sar"
+  },
+  {
+    "id": 5,
+    "filepath": "data/sar\\agriculture_05_sar.tif",
+    "modality": "sar",
+    "tile_name": "agriculture_05_sar"
+  },
+  {
+    "id": 6,
+    "filepath": "data/sar\\agriculture_06_sar.tif",
+    "modality": "sar",
+    "tile_name": "agriculture_06_sar"
+  },
+  {
+    "id": 7,
+    "filepath": "data/sar\\agriculture_07_sar.tif",
+    "modality": "sar",
+    "tile_name": "agriculture_07_sar"
+  },
+  {
+    "id": 8,
+    "filepath": "data/sar\\barren_00_sar.tif",
+    "modality": "sar",
+    "tile_name": "barren_00_sar"
+  },
+  {
+    "id": 9,
+    "filepath": "data/sar\\barren_01_sar.tif",
+    "modality": "sar",
+    "tile_name": "barren_01_sar"
+  },
+  {
+    "id": 10,
+    "filepath": "data/sar\\barren_02_sar.tif",
+    "modality": "sar",
+    "tile_name": "barren_02_sar"
+  },
+  {
+    "id": 11,
+    "filepath": "data/sar\\barren_03_sar.tif",
+    "modality": "sar",
+    "tile_name": "barren_03_sar"
+  },
+  {
+    "id": 12,
+    "filepath": "data/sar\\barren_04_sar.tif",
+    "modality": "sar",
+    "tile_name": "barren_04_sar"
+  },
+  {
+    "id": 13,
+    "filepath": "data/sar\\barren_05_sar.tif",
+    "modality": "sar",
+    "tile_name": "barren_05_sar"
+  },
+  {
+    "id": 14,
+    "filepath": "data/sar\\barren_06_sar.tif",
+    "modality": "sar",
+    "tile_name": "barren_06_sar"
+  },
+  {
+    "id": 15,
+    "filepath": "data/sar\\barren_07_sar.tif",
+    "modality": "sar",
+    "tile_name": "barren_07_sar"
+  },
+  {
+    "id": 16,
+    "filepath": "data/sar\\forest_00_sar.tif",
+    "modality": "sar",
+    "tile_name": "forest_00_sar"
+  },
+  {
+    "id": 17,
+    "filepath": "data/sar\\forest_01_sar.tif",
+    "modality": "sar",
+    "tile_name": "forest_01_sar"
+  },
+  {
+    "id": 18,
+    "filepath": "data/sar\\forest_02_sar.tif",
+    "modality": "sar",
+    "tile_name": "forest_02_sar"
+  },
+  {
+    "id": 19,
+    "filepath": "data/sar\\forest_03_sar.tif",
+    "modality": "sar",
+    "tile_name": "forest_03_sar"
+  },
+  {
+    "id": 20,
+    "filepath": "data/sar\\forest_04_sar.tif",
+    "modality": "sar",
+    "tile_name": "forest_04_sar"
+  },
+  {
+    "id": 21,
+    "filepath": "data/sar\\forest_05_sar.tif",
+    "modality": "sar",
+    "tile_name": "forest_05_sar"
+  },
+  {
+    "id": 22,
+    "filepath": "data/sar\\forest_06_sar.tif",
+    "modality": "sar",
+    "tile_name": "forest_06_sar"
+  },
+  {
+    "id": 23,
+    "filepath": "data/sar\\forest_07_sar.tif",
+    "modality": "sar",
+    "tile_name": "forest_07_sar"
+  },
+  {
+    "id": 24,
+    "filepath": "data/sar\\urban_00_sar.tif",
+    "modality": "sar",
+    "tile_name": "urban_00_sar"
+  },
+  {
+    "id": 25,
+    "filepath": "data/sar\\urban_01_sar.tif",
+    "modality": "sar",
+    "tile_name": "urban_01_sar"
+  },
+  {
+    "id": 26,
+    "filepath": "data/sar\\urban_02_sar.tif",
+    "modality": "sar",
+    "tile_name": "urban_02_sar"
+  },
+  {
+    "id": 27,
+    "filepath": "data/sar\\urban_03_sar.tif",
+    "modality": "sar",
+    "tile_name": "urban_03_sar"
+  },
+  {
+    "id": 28,
+    "filepath": "data/sar\\urban_04_sar.tif",
+    "modality": "sar",
+    "tile_name": "urban_04_sar"
+  },
+  {
+    "id": 29,
+    "filepath": "data/sar\\urban_05_sar.tif",
+    "modality": "sar",
+    "tile_name": "urban_05_sar"
+  },
+  {
+    "id": 30,
+    "filepath": "data/sar\\urban_06_sar.tif",
+    "modality": "sar",
+    "tile_name": "urban_06_sar"
+  },
+  {
+    "id": 31,
+    "filepath": "data/sar\\urban_07_sar.tif",
+    "modality": "sar",
+    "tile_name": "urban_07_sar"
+  },
+  {
+    "id": 32,
+    "filepath": "data/sar\\water_00_sar.tif",
+    "modality": "sar",
+    "tile_name": "water_00_sar"
+  },
+  {
+    "id": 33,
+    "filepath": "data/sar\\water_01_sar.tif",
+    "modality": "sar",
+    "tile_name": "water_01_sar"
+  },
+  {
+    "id": 34,
+    "filepath": "data/sar\\water_02_sar.tif",
+    "modality": "sar",
+    "tile_name": "water_02_sar"
+  },
+  {
+    "id": 35,
+    "filepath": "data/sar\\water_03_sar.tif",
+    "modality": "sar",
+    "tile_name": "water_03_sar"
+  },
+  {
+    "id": 36,
+    "filepath": "data/sar\\water_04_sar.tif",
+    "modality": "sar",
+    "tile_name": "water_04_sar"
+  },
+  {
+    "id": 37,
+    "filepath": "data/sar\\water_05_sar.tif",
+    "modality": "sar",
+    "tile_name": "water_05_sar"
+  },
+  {
+    "id": 38,
+    "filepath": "data/sar\\water_06_sar.tif",
+    "modality": "sar",
+    "tile_name": "water_06_sar"
+  },
+  {
+    "id": 39,
+    "filepath": "data/sar\\water_07_sar.tif",
+    "modality": "sar",
+    "tile_name": "water_07_sar"
+  }
+]
