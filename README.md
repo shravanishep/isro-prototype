@@ -28,7 +28,7 @@ From the repository root:
     cd satellite-retrieval
     py -3.11 -m venv .venv
     .\.venv\Scripts\Activate.ps1
-    python -m pip install -r requirements.txt
+    python -m pip install -r requirements-dev.txt
     python -m scripts.prepare_data
 
 Preparation checks disk space, extracts beside the original archives, validates schema/counts, and writes the manifest. Original archives are kept.
@@ -49,6 +49,10 @@ Preparation checks disk space, extracts beside the original archives, validates 
     python -m src.evaluate
     python -m src.evaluate --max-test-samples 128
     streamlit run app.py
+
+## Deploy on Streamlit Community Cloud
+
+Choose branch `terramatch-v2` and main file `satellite-retrieval/app.py`. The app uses its nearby lightweight `requirements.txt` and opens with a built-in synthetic 40-pair optical/SAR gallery, so the deployed demo does not depend on the local multi-gigabyte So2Sat files. Full three-modality search and multi-band uploads require deploying the corresponding model, index, and dataset artifacts through a shared storage service.
 
 All seven directions are supported: Optical→Optical, SAR→SAR, Multispectral→Multispectral, Optical→SAR, SAR→Optical, Optical→Multispectral, and Multispectral→Optical. Same-modal search excludes the query sample. Cross-modal search includes its paired counterpart; relevance is matching LCZ class, not sample identity. Cosine similarity is not a probability.
 

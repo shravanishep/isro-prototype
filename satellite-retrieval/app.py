@@ -6,11 +6,9 @@ import json
 import logging
 import time
 
-import h5py
 import numpy as np
 import pandas as pd
 import streamlit as st
-import torch
 
 from src.config import (
     ARTIFACTS,
@@ -20,7 +18,12 @@ from src.config import (
     MODALITIES,
     ROOT,
 )
-from src.models import MultiModalContrastiveCNN, ResNet18Baseline
+from src.demo import (
+    demo_gallery_available,
+    load_demo_gallery,
+    read_demo_image,
+    search_demo,
+)
 from src.preprocess import (
     display_rgb,
     display_sar,
@@ -58,6 +61,10 @@ def load_manifest():
 
 @st.cache_resource(show_spinner=False)
 def get_encoder(model_name):
+    import torch
+
+    from src.models import MultiModalContrastiveCNN, ResNet18Baseline
+
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if model_name == "contrastive":
         model = MultiModalContrastiveCNN()
@@ -86,8 +93,62 @@ def indexed_count(model_name, modality):
 
 
 def read_pair(row):
+    import h5py
+
     with h5py.File(row["source"], "r", swmr=True) as handle:
         return handle["sen1"][row["index"]], handle["sen2"][row["index"]]
+
+
+@st.cache_resource(show_spinner=False)
+def get_demo_gallery(modality):
+    return load_demo_gallery(modality)
+
+
+@st.cache_data(show_spinner=False)
+def get_demo_image(filepath, modality):
+    return read_demo_image(filepath, modality)
+
+
+def render_demo_retrieval():
+    st.info(
+        "This deployment is using the bundled synthetic 40-pair gallery. "
+        "It demonstrates optical/SAR retrieval without downloading the full So2Sat dataset."
+    )
+    controls = st.columns(3)
+    query_modality = controls[0].selectbox("Query sensor", ("optical", "sar"))
+    target_modality = controls[1].selectbox("Find matches in", ("sar", "optical"))
+    top_k = controls[2].segmented_control("Results", [5, 10], default=5)
+
+    _, query_metadata = get_demo_gallery(query_modality)
+    selected = st.selectbox(
+        "Synthetic sample",
+        range(len(query_metadata)),
+        format_func=lambda i: f"{query_metadata[i]['class_name']} · {query_metadata[i]['sample_id']}",
+    )
+    results = search_demo(query_modality, selected, target_modality, top_k or 5)
+
+    query_col, result_col = st.columns([1, 3])
+    with query_col:
+        st.subheader("Query")
+        st.image(
+            get_demo_image(query_metadata[selected]["source"], query_modality),
+            caption=f"{query_modality.title()} · {query_metadata[selected]['class_name']}",
+            width="stretch",
+        )
+    with result_col:
+        st.subheader("Ranked matches")
+        st.caption("Precomputed ResNet18 features · synthetic demonstration data")
+        tiles = st.columns(min(5, len(results))) if results else []
+        for position, result in enumerate(results):
+            with tiles[position % len(tiles)]:
+                st.image(
+                    get_demo_image(result["source"], target_modality),
+                    caption=f"Rank {position + 1} · {result['class_name']}",
+                    width="stretch",
+                )
+                st.metric("Cosine similarity", f"{result['similarity']:.4f}")
+
+    st.caption("Upload and three-sensor search need the full So2Sat data and model artifacts.")
 
 
 def normalization_stats(model_name):
@@ -105,6 +166,8 @@ def preprocess(source, modality, model_name):
 
 
 def encode(array, modality, model_name):
+    import torch
+
     model, device = get_encoder(model_name)
     tensor = torch.from_numpy(array[None].astype(np.float32)).to(device)
     if model_name == "baseline":
@@ -133,28 +196,51 @@ if page == "Home":
     st.title("TerraMatch", icon=":material/satellite_alt:")
     st.write("Find similar places across satellite sensors using paired Sentinel-1 and Sentinel-2 imagery.")
     manifest = load_manifest()
-    counts = pd.Series([row["split"] for row in manifest]).value_counts() if manifest else pd.Series(dtype=int)
-    cols = st.columns(4)
-    cols[0].metric("Validation source", f"{counts.get('train', 0) + counts.get('validation', 0):,}")
-    cols[1].metric("Training partition", f"{counts.get('train', 0):,}")
-    cols[2].metric("Held-out test", f"{counts.get('test', 0):,}")
-    cols[3].metric("Modalities", "3")
+    if not manifest and demo_gallery_available():
+        _, demo_metadata = get_demo_gallery("optical")
+        cols = st.columns(4)
+        cols[0].metric("Gallery", "Ready")
+        cols[1].metric("Synthetic pairs", f"{len(demo_metadata):,}")
+        cols[2].metric("Sensors", "2")
+        cols[3].metric("Search", "Ready")
+        st.info("This deployment starts in demo mode with a small synthetic gallery. Full So2Sat data can be added for the complete three-sensor workflow.")
+    else:
+        counts = pd.Series([row["split"] for row in manifest]).value_counts() if manifest else pd.Series(dtype=int)
+        cols = st.columns(4)
+        cols[0].metric("Validation source", f"{counts.get('train', 0) + counts.get('validation', 0):,}")
+        cols[1].metric("Training partition", f"{counts.get('train', 0):,}")
+        cols[2].metric("Held-out test", f"{counts.get('test', 0):,}")
+        cols[3].metric("Modalities", "3")
     st.subheader("How retrieval works")
     with st.container(border=True):
-        st.write("1. Select a paired sample or upload compatible multi-band data.")
-        st.write("2. Encode it with the ResNet18 baseline or trained contrastive CNN.")
-        st.write("3. Search the target modality’s FAISS cosine index and inspect ranked matches.")
-    st.subheader("Local gallery status")
-    for model_name in ("baseline", "contrastive"):
-        with st.container(border=True):
-            st.markdown(f"**{'ImageNet ResNet18 baseline' if model_name == 'baseline' else 'Trained contrastive CNN'}**")
-            cols = st.columns(3)
-            for col, modality in zip(cols, MODALITIES):
-                count = indexed_count(model_name, modality)
-                col.metric(modality.title(), f"{count:,}" if count is not None else "Not built")
+        if not manifest and demo_gallery_available():
+            st.write("1. Choose a synthetic optical or SAR sample.")
+            st.write("2. Reuse its precomputed ResNet18 feature vector.")
+            st.write("3. Search the other sensor’s FAISS gallery and inspect the ranked matches.")
+        else:
+            st.write("1. Select a paired sample or upload compatible multi-band data.")
+            st.write("2. Encode it with the ResNet18 baseline or trained contrastive CNN.")
+            st.write("3. Search the target modality’s FAISS cosine index and inspect ranked matches.")
+    if manifest:
+        st.subheader("Local gallery status")
+        for model_name in ("baseline", "contrastive"):
+            with st.container(border=True):
+                st.markdown(f"**{'ImageNet ResNet18 baseline' if model_name == 'baseline' else 'Trained contrastive CNN'}**")
+                cols = st.columns(3)
+                for col, modality in zip(cols, MODALITIES):
+                    count = indexed_count(model_name, modality)
+                    col.metric(modality.title(), f"{count:,}" if count is not None else "Not built")
 
 elif page == "Image retrieval":
     st.title("Image retrieval", icon=":material/search:")
+    candidates = [row for row in load_manifest() if row["split"] == "test"]
+    if not candidates:
+        if demo_gallery_available():
+            render_demo_retrieval()
+        else:
+            st.info("Prepare the local dataset first: python -m scripts.prepare_data")
+        st.stop()
+
     control_cols = st.columns(4)
     query_modality = control_cols[0].selectbox("Query modality", MODALITIES)
     target_modality = control_cols[1].selectbox("Target modality", MODALITIES)
@@ -254,7 +340,30 @@ elif page == "Dataset explorer":
     st.title("Dataset explorer", icon=":material/travel_explore:")
     manifest = load_manifest()
     if not manifest:
-        st.info("Dataset manifest not found. Run python -m scripts.prepare_data.")
+        if demo_gallery_available():
+            st.info("Showing the bundled synthetic gallery. The full dataset explorer appears when the So2Sat manifest is available.")
+            _, optical_metadata = get_demo_gallery("optical")
+            _, sar_metadata = get_demo_gallery("sar")
+            selected = st.selectbox(
+                "Sample",
+                range(len(optical_metadata)),
+                format_func=lambda i: f"{optical_metadata[i]['class_name']} · {optical_metadata[i]['sample_id']}",
+            )
+            sample_id = optical_metadata[selected]["sample_id"]
+            sar_item = next(item for item in sar_metadata if item["sample_id"] == sample_id)
+            left, right = st.columns(2)
+            left.image(
+                get_demo_image(optical_metadata[selected]["source"], "optical"),
+                caption="Synthetic optical preview",
+                width="stretch",
+            )
+            right.image(
+                get_demo_image(sar_item["source"], "sar"),
+                caption="Paired synthetic SAR preview",
+                width="stretch",
+            )
+        else:
+            st.info("Dataset manifest not found. Run python -m scripts.prepare_data.")
     else:
         frame = pd.DataFrame(manifest)
         counts = frame.groupby("split").size().rename("samples").to_frame()
