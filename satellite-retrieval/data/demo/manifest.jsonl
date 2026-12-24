@@ -1,64 +1,500 @@
-{"sample_id": "testing:000000", "source": "data/demo/so2sat_test_64.h5", "index": 0, "label": 16, "class_name": "Water", "split": "test"}
-{"sample_id": "testing:000001", "source": "data/demo/so2sat_test_64.h5", "index": 1, "label": 9, "class_name": "Heavy industry", "split": "test"}
-{"sample_id": "testing:000002", "source": "data/demo/so2sat_test_64.h5", "index": 2, "label": 8, "class_name": "Sparsely built", "split": "test"}
-{"sample_id": "testing:000003", "source": "data/demo/so2sat_test_64.h5", "index": 3, "label": 16, "class_name": "Water", "split": "test"}
-{"sample_id": "testing:000004", "source": "data/demo/so2sat_test_64.h5", "index": 4, "label": 7, "class_name": "Large low-rise", "split": "test"}
-{"sample_id": "testing:000005", "source": "data/demo/so2sat_test_64.h5", "index": 5, "label": 12, "class_name": "Bush, scrub", "split": "test"}
-{"sample_id": "testing:000006", "source": "data/demo/so2sat_test_64.h5", "index": 6, "label": 2, "class_name": "Compact low-rise", "split": "test"}
-{"sample_id": "testing:000007", "source": "data/demo/so2sat_test_64.h5", "index": 7, "label": 2, "class_name": "Compact low-rise", "split": "test"}
-{"sample_id": "testing:000008", "source": "data/demo/so2sat_test_64.h5", "index": 8, "label": 11, "class_name": "Scattered trees", "split": "test"}
-{"sample_id": "testing:000009", "source": "data/demo/so2sat_test_64.h5", "index": 9, "label": 10, "class_name": "Dense trees", "split": "test"}
-{"sample_id": "testing:000010", "source": "data/demo/so2sat_test_64.h5", "index": 10, "label": 5, "class_name": "Open low-rise", "split": "test"}
-{"sample_id": "testing:000011", "source": "data/demo/so2sat_test_64.h5", "index": 11, "label": 5, "class_name": "Open low-rise", "split": "test"}
-{"sample_id": "testing:000012", "source": "data/demo/so2sat_test_64.h5", "index": 12, "label": 0, "class_name": "Compact high-rise", "split": "test"}
-{"sample_id": "testing:000013", "source": "data/demo/so2sat_test_64.h5", "index": 13, "label": 13, "class_name": "Low plants", "split": "test"}
-{"sample_id": "testing:000014", "source": "data/demo/so2sat_test_64.h5", "index": 14, "label": 13, "class_name": "Low plants", "split": "test"}
-{"sample_id": "testing:000015", "source": "data/demo/so2sat_test_64.h5", "index": 15, "label": 13, "class_name": "Low plants", "split": "test"}
-{"sample_id": "testing:000016", "source": "data/demo/so2sat_test_64.h5", "index": 16, "label": 10, "class_name": "Dense trees", "split": "test"}
-{"sample_id": "testing:000017", "source": "data/demo/so2sat_test_64.h5", "index": 17, "label": 6, "class_name": "Lightweight low-rise", "split": "test"}
-{"sample_id": "testing:000018", "source": "data/demo/so2sat_test_64.h5", "index": 18, "label": 7, "class_name": "Large low-rise", "split": "test"}
-{"sample_id": "testing:000019", "source": "data/demo/so2sat_test_64.h5", "index": 19, "label": 16, "class_name": "Water", "split": "test"}
-{"sample_id": "testing:000020", "source": "data/demo/so2sat_test_64.h5", "index": 20, "label": 12, "class_name": "Bush, scrub", "split": "test"}
-{"sample_id": "testing:000021", "source": "data/demo/so2sat_test_64.h5", "index": 21, "label": 4, "class_name": "Open mid-rise", "split": "test"}
-{"sample_id": "testing:000022", "source": "data/demo/so2sat_test_64.h5", "index": 22, "label": 8, "class_name": "Sparsely built", "split": "test"}
-{"sample_id": "testing:000023", "source": "data/demo/so2sat_test_64.h5", "index": 23, "label": 8, "class_name": "Sparsely built", "split": "test"}
-{"sample_id": "testing:000024", "source": "data/demo/so2sat_test_64.h5", "index": 24, "label": 16, "class_name": "Water", "split": "test"}
-{"sample_id": "testing:000025", "source": "data/demo/so2sat_test_64.h5", "index": 25, "label": 7, "class_name": "Large low-rise", "split": "test"}
-{"sample_id": "testing:000026", "source": "data/demo/so2sat_test_64.h5", "index": 26, "label": 7, "class_name": "Large low-rise", "split": "test"}
-{"sample_id": "testing:000027", "source": "data/demo/so2sat_test_64.h5", "index": 27, "label": 12, "class_name": "Bush, scrub", "split": "test"}
-{"sample_id": "testing:000028", "source": "data/demo/so2sat_test_64.h5", "index": 28, "label": 2, "class_name": "Compact low-rise", "split": "test"}
-{"sample_id": "testing:000029", "source": "data/demo/so2sat_test_64.h5", "index": 29, "label": 5, "class_name": "Open low-rise", "split": "test"}
-{"sample_id": "testing:000030", "source": "data/demo/so2sat_test_64.h5", "index": 30, "label": 8, "class_name": "Sparsely built", "split": "test"}
-{"sample_id": "testing:000031", "source": "data/demo/so2sat_test_64.h5", "index": 31, "label": 2, "class_name": "Compact low-rise", "split": "test"}
-{"sample_id": "testing:000032", "source": "data/demo/so2sat_test_64.h5", "index": 32, "label": 3, "class_name": "Open high-rise", "split": "test"}
-{"sample_id": "testing:000033", "source": "data/demo/so2sat_test_64.h5", "index": 33, "label": 3, "class_name": "Open high-rise", "split": "test"}
-{"sample_id": "testing:000034", "source": "data/demo/so2sat_test_64.h5", "index": 34, "label": 2, "class_name": "Compact low-rise", "split": "test"}
-{"sample_id": "testing:000035", "source": "data/demo/so2sat_test_64.h5", "index": 35, "label": 3, "class_name": "Open high-rise", "split": "test"}
-{"sample_id": "testing:000036", "source": "data/demo/so2sat_test_64.h5", "index": 36, "label": 16, "class_name": "Water", "split": "test"}
-{"sample_id": "testing:000037", "source": "data/demo/so2sat_test_64.h5", "index": 37, "label": 3, "class_name": "Open high-rise", "split": "test"}
-{"sample_id": "testing:000038", "source": "data/demo/so2sat_test_64.h5", "index": 38, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
-{"sample_id": "testing:000039", "source": "data/demo/so2sat_test_64.h5", "index": 39, "label": 2, "class_name": "Compact low-rise", "split": "test"}
-{"sample_id": "testing:000040", "source": "data/demo/so2sat_test_64.h5", "index": 40, "label": 7, "class_name": "Large low-rise", "split": "test"}
-{"sample_id": "testing:000041", "source": "data/demo/so2sat_test_64.h5", "index": 41, "label": 3, "class_name": "Open high-rise", "split": "test"}
-{"sample_id": "testing:000042", "source": "data/demo/so2sat_test_64.h5", "index": 42, "label": 13, "class_name": "Low plants", "split": "test"}
-{"sample_id": "testing:000043", "source": "data/demo/so2sat_test_64.h5", "index": 43, "label": 9, "class_name": "Heavy industry", "split": "test"}
-{"sample_id": "testing:000044", "source": "data/demo/so2sat_test_64.h5", "index": 44, "label": 7, "class_name": "Large low-rise", "split": "test"}
-{"sample_id": "testing:000045", "source": "data/demo/so2sat_test_64.h5", "index": 45, "label": 7, "class_name": "Large low-rise", "split": "test"}
-{"sample_id": "testing:000046", "source": "data/demo/so2sat_test_64.h5", "index": 46, "label": 13, "class_name": "Low plants", "split": "test"}
-{"sample_id": "testing:000047", "source": "data/demo/so2sat_test_64.h5", "index": 47, "label": 5, "class_name": "Open low-rise", "split": "test"}
-{"sample_id": "testing:000048", "source": "data/demo/so2sat_test_64.h5", "index": 48, "label": 2, "class_name": "Compact low-rise", "split": "test"}
-{"sample_id": "testing:000049", "source": "data/demo/so2sat_test_64.h5", "index": 49, "label": 16, "class_name": "Water", "split": "test"}
-{"sample_id": "testing:000050", "source": "data/demo/so2sat_test_64.h5", "index": 50, "label": 7, "class_name": "Large low-rise", "split": "test"}
-{"sample_id": "testing:000051", "source": "data/demo/so2sat_test_64.h5", "index": 51, "label": 16, "class_name": "Water", "split": "test"}
-{"sample_id": "testing:000052", "source": "data/demo/so2sat_test_64.h5", "index": 52, "label": 3, "class_name": "Open high-rise", "split": "test"}
-{"sample_id": "testing:000053", "source": "data/demo/so2sat_test_64.h5", "index": 53, "label": 16, "class_name": "Water", "split": "test"}
-{"sample_id": "testing:000054", "source": "data/demo/so2sat_test_64.h5", "index": 54, "label": 13, "class_name": "Low plants", "split": "test"}
-{"sample_id": "testing:000055", "source": "data/demo/so2sat_test_64.h5", "index": 55, "label": 10, "class_name": "Dense trees", "split": "test"}
-{"sample_id": "testing:000056", "source": "data/demo/so2sat_test_64.h5", "index": 56, "label": 9, "class_name": "Heavy industry", "split": "test"}
-{"sample_id": "testing:000057", "source": "data/demo/so2sat_test_64.h5", "index": 57, "label": 13, "class_name": "Low plants", "split": "test"}
-{"sample_id": "testing:000058", "source": "data/demo/so2sat_test_64.h5", "index": 58, "label": 2, "class_name": "Compact low-rise", "split": "test"}
-{"sample_id": "testing:000059", "source": "data/demo/so2sat_test_64.h5", "index": 59, "label": 4, "class_name": "Open mid-rise", "split": "test"}
-{"sample_id": "testing:000060", "source": "data/demo/so2sat_test_64.h5", "index": 60, "label": 16, "class_name": "Water", "split": "test"}
-{"sample_id": "testing:000061", "source": "data/demo/so2sat_test_64.h5", "index": 61, "label": 3, "class_name": "Open high-rise", "split": "test"}
-{"sample_id": "testing:000062", "source": "data/demo/so2sat_test_64.h5", "index": 62, "label": 7, "class_name": "Large low-rise", "split": "test"}
-{"sample_id": "testing:000063", "source": "data/demo/so2sat_test_64.h5", "index": 63, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000000", "source": "data/demo/so2sat_test_500.h5", "index": 0, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000001", "source": "data/demo/so2sat_test_500.h5", "index": 1, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000002", "source": "data/demo/so2sat_test_500.h5", "index": 2, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000003", "source": "data/demo/so2sat_test_500.h5", "index": 3, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000004", "source": "data/demo/so2sat_test_500.h5", "index": 4, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000005", "source": "data/demo/so2sat_test_500.h5", "index": 5, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000006", "source": "data/demo/so2sat_test_500.h5", "index": 6, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000007", "source": "data/demo/so2sat_test_500.h5", "index": 7, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000008", "source": "data/demo/so2sat_test_500.h5", "index": 8, "label": 11, "class_name": "Scattered trees", "split": "test"}
+{"sample_id": "testing:000009", "source": "data/demo/so2sat_test_500.h5", "index": 9, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000010", "source": "data/demo/so2sat_test_500.h5", "index": 10, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000011", "source": "data/demo/so2sat_test_500.h5", "index": 11, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000012", "source": "data/demo/so2sat_test_500.h5", "index": 12, "label": 0, "class_name": "Compact high-rise", "split": "test"}
+{"sample_id": "testing:000013", "source": "data/demo/so2sat_test_500.h5", "index": 13, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000014", "source": "data/demo/so2sat_test_500.h5", "index": 14, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000015", "source": "data/demo/so2sat_test_500.h5", "index": 15, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000016", "source": "data/demo/so2sat_test_500.h5", "index": 16, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000017", "source": "data/demo/so2sat_test_500.h5", "index": 17, "label": 6, "class_name": "Lightweight low-rise", "split": "test"}
+{"sample_id": "testing:000018", "source": "data/demo/so2sat_test_500.h5", "index": 18, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000019", "source": "data/demo/so2sat_test_500.h5", "index": 19, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000020", "source": "data/demo/so2sat_test_500.h5", "index": 20, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000021", "source": "data/demo/so2sat_test_500.h5", "index": 21, "label": 4, "class_name": "Open mid-rise", "split": "test"}
+{"sample_id": "testing:000022", "source": "data/demo/so2sat_test_500.h5", "index": 22, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000023", "source": "data/demo/so2sat_test_500.h5", "index": 23, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000024", "source": "data/demo/so2sat_test_500.h5", "index": 24, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000025", "source": "data/demo/so2sat_test_500.h5", "index": 25, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000026", "source": "data/demo/so2sat_test_500.h5", "index": 26, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000027", "source": "data/demo/so2sat_test_500.h5", "index": 27, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000028", "source": "data/demo/so2sat_test_500.h5", "index": 28, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000029", "source": "data/demo/so2sat_test_500.h5", "index": 29, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000030", "source": "data/demo/so2sat_test_500.h5", "index": 30, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000031", "source": "data/demo/so2sat_test_500.h5", "index": 31, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000032", "source": "data/demo/so2sat_test_500.h5", "index": 32, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000033", "source": "data/demo/so2sat_test_500.h5", "index": 33, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000034", "source": "data/demo/so2sat_test_500.h5", "index": 34, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000035", "source": "data/demo/so2sat_test_500.h5", "index": 35, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000036", "source": "data/demo/so2sat_test_500.h5", "index": 36, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000037", "source": "data/demo/so2sat_test_500.h5", "index": 37, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000038", "source": "data/demo/so2sat_test_500.h5", "index": 38, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000039", "source": "data/demo/so2sat_test_500.h5", "index": 39, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000040", "source": "data/demo/so2sat_test_500.h5", "index": 40, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000041", "source": "data/demo/so2sat_test_500.h5", "index": 41, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000042", "source": "data/demo/so2sat_test_500.h5", "index": 42, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000043", "source": "data/demo/so2sat_test_500.h5", "index": 43, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000044", "source": "data/demo/so2sat_test_500.h5", "index": 44, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000045", "source": "data/demo/so2sat_test_500.h5", "index": 45, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000046", "source": "data/demo/so2sat_test_500.h5", "index": 46, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000047", "source": "data/demo/so2sat_test_500.h5", "index": 47, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000048", "source": "data/demo/so2sat_test_500.h5", "index": 48, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000049", "source": "data/demo/so2sat_test_500.h5", "index": 49, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000050", "source": "data/demo/so2sat_test_500.h5", "index": 50, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000051", "source": "data/demo/so2sat_test_500.h5", "index": 51, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000052", "source": "data/demo/so2sat_test_500.h5", "index": 52, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000053", "source": "data/demo/so2sat_test_500.h5", "index": 53, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000054", "source": "data/demo/so2sat_test_500.h5", "index": 54, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000055", "source": "data/demo/so2sat_test_500.h5", "index": 55, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000056", "source": "data/demo/so2sat_test_500.h5", "index": 56, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000057", "source": "data/demo/so2sat_test_500.h5", "index": 57, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000058", "source": "data/demo/so2sat_test_500.h5", "index": 58, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000059", "source": "data/demo/so2sat_test_500.h5", "index": 59, "label": 4, "class_name": "Open mid-rise", "split": "test"}
+{"sample_id": "testing:000060", "source": "data/demo/so2sat_test_500.h5", "index": 60, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000061", "source": "data/demo/so2sat_test_500.h5", "index": 61, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000062", "source": "data/demo/so2sat_test_500.h5", "index": 62, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000063", "source": "data/demo/so2sat_test_500.h5", "index": 63, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000064", "source": "data/demo/so2sat_test_500.h5", "index": 64, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000065", "source": "data/demo/so2sat_test_500.h5", "index": 65, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000066", "source": "data/demo/so2sat_test_500.h5", "index": 66, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000067", "source": "data/demo/so2sat_test_500.h5", "index": 67, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000068", "source": "data/demo/so2sat_test_500.h5", "index": 68, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000069", "source": "data/demo/so2sat_test_500.h5", "index": 69, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000070", "source": "data/demo/so2sat_test_500.h5", "index": 70, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000071", "source": "data/demo/so2sat_test_500.h5", "index": 71, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000072", "source": "data/demo/so2sat_test_500.h5", "index": 72, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000073", "source": "data/demo/so2sat_test_500.h5", "index": 73, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000074", "source": "data/demo/so2sat_test_500.h5", "index": 74, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000075", "source": "data/demo/so2sat_test_500.h5", "index": 75, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000076", "source": "data/demo/so2sat_test_500.h5", "index": 76, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000077", "source": "data/demo/so2sat_test_500.h5", "index": 77, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000078", "source": "data/demo/so2sat_test_500.h5", "index": 78, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000079", "source": "data/demo/so2sat_test_500.h5", "index": 79, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000080", "source": "data/demo/so2sat_test_500.h5", "index": 80, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000081", "source": "data/demo/so2sat_test_500.h5", "index": 81, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000082", "source": "data/demo/so2sat_test_500.h5", "index": 82, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000083", "source": "data/demo/so2sat_test_500.h5", "index": 83, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000084", "source": "data/demo/so2sat_test_500.h5", "index": 84, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000085", "source": "data/demo/so2sat_test_500.h5", "index": 85, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000086", "source": "data/demo/so2sat_test_500.h5", "index": 86, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000087", "source": "data/demo/so2sat_test_500.h5", "index": 87, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000088", "source": "data/demo/so2sat_test_500.h5", "index": 88, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000089", "source": "data/demo/so2sat_test_500.h5", "index": 89, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000090", "source": "data/demo/so2sat_test_500.h5", "index": 90, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000091", "source": "data/demo/so2sat_test_500.h5", "index": 91, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000092", "source": "data/demo/so2sat_test_500.h5", "index": 92, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000093", "source": "data/demo/so2sat_test_500.h5", "index": 93, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000094", "source": "data/demo/so2sat_test_500.h5", "index": 94, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000095", "source": "data/demo/so2sat_test_500.h5", "index": 95, "label": 14, "class_name": "Bare rock or paved", "split": "test"}
+{"sample_id": "testing:000096", "source": "data/demo/so2sat_test_500.h5", "index": 96, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000097", "source": "data/demo/so2sat_test_500.h5", "index": 97, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000098", "source": "data/demo/so2sat_test_500.h5", "index": 98, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000099", "source": "data/demo/so2sat_test_500.h5", "index": 99, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000100", "source": "data/demo/so2sat_test_500.h5", "index": 100, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000101", "source": "data/demo/so2sat_test_500.h5", "index": 101, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000102", "source": "data/demo/so2sat_test_500.h5", "index": 102, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000103", "source": "data/demo/so2sat_test_500.h5", "index": 103, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000104", "source": "data/demo/so2sat_test_500.h5", "index": 104, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000105", "source": "data/demo/so2sat_test_500.h5", "index": 105, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000106", "source": "data/demo/so2sat_test_500.h5", "index": 106, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000107", "source": "data/demo/so2sat_test_500.h5", "index": 107, "label": 14, "class_name": "Bare rock or paved", "split": "test"}
+{"sample_id": "testing:000108", "source": "data/demo/so2sat_test_500.h5", "index": 108, "label": 0, "class_name": "Compact high-rise", "split": "test"}
+{"sample_id": "testing:000109", "source": "data/demo/so2sat_test_500.h5", "index": 109, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000110", "source": "data/demo/so2sat_test_500.h5", "index": 110, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000111", "source": "data/demo/so2sat_test_500.h5", "index": 111, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000112", "source": "data/demo/so2sat_test_500.h5", "index": 112, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000113", "source": "data/demo/so2sat_test_500.h5", "index": 113, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000114", "source": "data/demo/so2sat_test_500.h5", "index": 114, "label": 6, "class_name": "Lightweight low-rise", "split": "test"}
+{"sample_id": "testing:000115", "source": "data/demo/so2sat_test_500.h5", "index": 115, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000116", "source": "data/demo/so2sat_test_500.h5", "index": 116, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000117", "source": "data/demo/so2sat_test_500.h5", "index": 117, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000118", "source": "data/demo/so2sat_test_500.h5", "index": 118, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000119", "source": "data/demo/so2sat_test_500.h5", "index": 119, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000120", "source": "data/demo/so2sat_test_500.h5", "index": 120, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000121", "source": "data/demo/so2sat_test_500.h5", "index": 121, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000122", "source": "data/demo/so2sat_test_500.h5", "index": 122, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000123", "source": "data/demo/so2sat_test_500.h5", "index": 123, "label": 0, "class_name": "Compact high-rise", "split": "test"}
+{"sample_id": "testing:000124", "source": "data/demo/so2sat_test_500.h5", "index": 124, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000125", "source": "data/demo/so2sat_test_500.h5", "index": 125, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000126", "source": "data/demo/so2sat_test_500.h5", "index": 126, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000127", "source": "data/demo/so2sat_test_500.h5", "index": 127, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000128", "source": "data/demo/so2sat_test_500.h5", "index": 128, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000129", "source": "data/demo/so2sat_test_500.h5", "index": 129, "label": 11, "class_name": "Scattered trees", "split": "test"}
+{"sample_id": "testing:000130", "source": "data/demo/so2sat_test_500.h5", "index": 130, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000131", "source": "data/demo/so2sat_test_500.h5", "index": 131, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000132", "source": "data/demo/so2sat_test_500.h5", "index": 132, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000133", "source": "data/demo/so2sat_test_500.h5", "index": 133, "label": 14, "class_name": "Bare rock or paved", "split": "test"}
+{"sample_id": "testing:000134", "source": "data/demo/so2sat_test_500.h5", "index": 134, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000135", "source": "data/demo/so2sat_test_500.h5", "index": 135, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000136", "source": "data/demo/so2sat_test_500.h5", "index": 136, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000137", "source": "data/demo/so2sat_test_500.h5", "index": 137, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000138", "source": "data/demo/so2sat_test_500.h5", "index": 138, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000139", "source": "data/demo/so2sat_test_500.h5", "index": 139, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000140", "source": "data/demo/so2sat_test_500.h5", "index": 140, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000141", "source": "data/demo/so2sat_test_500.h5", "index": 141, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000142", "source": "data/demo/so2sat_test_500.h5", "index": 142, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000143", "source": "data/demo/so2sat_test_500.h5", "index": 143, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000144", "source": "data/demo/so2sat_test_500.h5", "index": 144, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000145", "source": "data/demo/so2sat_test_500.h5", "index": 145, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000146", "source": "data/demo/so2sat_test_500.h5", "index": 146, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000147", "source": "data/demo/so2sat_test_500.h5", "index": 147, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000148", "source": "data/demo/so2sat_test_500.h5", "index": 148, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000149", "source": "data/demo/so2sat_test_500.h5", "index": 149, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000150", "source": "data/demo/so2sat_test_500.h5", "index": 150, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000151", "source": "data/demo/so2sat_test_500.h5", "index": 151, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000152", "source": "data/demo/so2sat_test_500.h5", "index": 152, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000153", "source": "data/demo/so2sat_test_500.h5", "index": 153, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000154", "source": "data/demo/so2sat_test_500.h5", "index": 154, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000155", "source": "data/demo/so2sat_test_500.h5", "index": 155, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000156", "source": "data/demo/so2sat_test_500.h5", "index": 156, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000157", "source": "data/demo/so2sat_test_500.h5", "index": 157, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000158", "source": "data/demo/so2sat_test_500.h5", "index": 158, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000159", "source": "data/demo/so2sat_test_500.h5", "index": 159, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000160", "source": "data/demo/so2sat_test_500.h5", "index": 160, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000161", "source": "data/demo/so2sat_test_500.h5", "index": 161, "label": 11, "class_name": "Scattered trees", "split": "test"}
+{"sample_id": "testing:000162", "source": "data/demo/so2sat_test_500.h5", "index": 162, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000163", "source": "data/demo/so2sat_test_500.h5", "index": 163, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000164", "source": "data/demo/so2sat_test_500.h5", "index": 164, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000165", "source": "data/demo/so2sat_test_500.h5", "index": 165, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000166", "source": "data/demo/so2sat_test_500.h5", "index": 166, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000167", "source": "data/demo/so2sat_test_500.h5", "index": 167, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000168", "source": "data/demo/so2sat_test_500.h5", "index": 168, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000169", "source": "data/demo/so2sat_test_500.h5", "index": 169, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000170", "source": "data/demo/so2sat_test_500.h5", "index": 170, "label": 6, "class_name": "Lightweight low-rise", "split": "test"}
+{"sample_id": "testing:000171", "source": "data/demo/so2sat_test_500.h5", "index": 171, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000172", "source": "data/demo/so2sat_test_500.h5", "index": 172, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000173", "source": "data/demo/so2sat_test_500.h5", "index": 173, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000174", "source": "data/demo/so2sat_test_500.h5", "index": 174, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000175", "source": "data/demo/so2sat_test_500.h5", "index": 175, "label": 4, "class_name": "Open mid-rise", "split": "test"}
+{"sample_id": "testing:000176", "source": "data/demo/so2sat_test_500.h5", "index": 176, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000177", "source": "data/demo/so2sat_test_500.h5", "index": 177, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000178", "source": "data/demo/so2sat_test_500.h5", "index": 178, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000179", "source": "data/demo/so2sat_test_500.h5", "index": 179, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000180", "source": "data/demo/so2sat_test_500.h5", "index": 180, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000181", "source": "data/demo/so2sat_test_500.h5", "index": 181, "label": 6, "class_name": "Lightweight low-rise", "split": "test"}
+{"sample_id": "testing:000182", "source": "data/demo/so2sat_test_500.h5", "index": 182, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000183", "source": "data/demo/so2sat_test_500.h5", "index": 183, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000184", "source": "data/demo/so2sat_test_500.h5", "index": 184, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000185", "source": "data/demo/so2sat_test_500.h5", "index": 185, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000186", "source": "data/demo/so2sat_test_500.h5", "index": 186, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000187", "source": "data/demo/so2sat_test_500.h5", "index": 187, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000188", "source": "data/demo/so2sat_test_500.h5", "index": 188, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000189", "source": "data/demo/so2sat_test_500.h5", "index": 189, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000190", "source": "data/demo/so2sat_test_500.h5", "index": 190, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000191", "source": "data/demo/so2sat_test_500.h5", "index": 191, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000192", "source": "data/demo/so2sat_test_500.h5", "index": 192, "label": 6, "class_name": "Lightweight low-rise", "split": "test"}
+{"sample_id": "testing:000193", "source": "data/demo/so2sat_test_500.h5", "index": 193, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000194", "source": "data/demo/so2sat_test_500.h5", "index": 194, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000195", "source": "data/demo/so2sat_test_500.h5", "index": 195, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000196", "source": "data/demo/so2sat_test_500.h5", "index": 196, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000197", "source": "data/demo/so2sat_test_500.h5", "index": 197, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000198", "source": "data/demo/so2sat_test_500.h5", "index": 198, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000199", "source": "data/demo/so2sat_test_500.h5", "index": 199, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000200", "source": "data/demo/so2sat_test_500.h5", "index": 200, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000201", "source": "data/demo/so2sat_test_500.h5", "index": 201, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000202", "source": "data/demo/so2sat_test_500.h5", "index": 202, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000203", "source": "data/demo/so2sat_test_500.h5", "index": 203, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000204", "source": "data/demo/so2sat_test_500.h5", "index": 204, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000205", "source": "data/demo/so2sat_test_500.h5", "index": 205, "label": 6, "class_name": "Lightweight low-rise", "split": "test"}
+{"sample_id": "testing:000206", "source": "data/demo/so2sat_test_500.h5", "index": 206, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000207", "source": "data/demo/so2sat_test_500.h5", "index": 207, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000208", "source": "data/demo/so2sat_test_500.h5", "index": 208, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000209", "source": "data/demo/so2sat_test_500.h5", "index": 209, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000210", "source": "data/demo/so2sat_test_500.h5", "index": 210, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000211", "source": "data/demo/so2sat_test_500.h5", "index": 211, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000212", "source": "data/demo/so2sat_test_500.h5", "index": 212, "label": 11, "class_name": "Scattered trees", "split": "test"}
+{"sample_id": "testing:000213", "source": "data/demo/so2sat_test_500.h5", "index": 213, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000214", "source": "data/demo/so2sat_test_500.h5", "index": 214, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000215", "source": "data/demo/so2sat_test_500.h5", "index": 215, "label": 0, "class_name": "Compact high-rise", "split": "test"}
+{"sample_id": "testing:000216", "source": "data/demo/so2sat_test_500.h5", "index": 216, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000217", "source": "data/demo/so2sat_test_500.h5", "index": 217, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000218", "source": "data/demo/so2sat_test_500.h5", "index": 218, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000219", "source": "data/demo/so2sat_test_500.h5", "index": 219, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000220", "source": "data/demo/so2sat_test_500.h5", "index": 220, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000221", "source": "data/demo/so2sat_test_500.h5", "index": 221, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000222", "source": "data/demo/so2sat_test_500.h5", "index": 222, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000223", "source": "data/demo/so2sat_test_500.h5", "index": 223, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000224", "source": "data/demo/so2sat_test_500.h5", "index": 224, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000225", "source": "data/demo/so2sat_test_500.h5", "index": 225, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000226", "source": "data/demo/so2sat_test_500.h5", "index": 226, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000227", "source": "data/demo/so2sat_test_500.h5", "index": 227, "label": 11, "class_name": "Scattered trees", "split": "test"}
+{"sample_id": "testing:000228", "source": "data/demo/so2sat_test_500.h5", "index": 228, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000229", "source": "data/demo/so2sat_test_500.h5", "index": 229, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000230", "source": "data/demo/so2sat_test_500.h5", "index": 230, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000231", "source": "data/demo/so2sat_test_500.h5", "index": 231, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000232", "source": "data/demo/so2sat_test_500.h5", "index": 232, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000233", "source": "data/demo/so2sat_test_500.h5", "index": 233, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000234", "source": "data/demo/so2sat_test_500.h5", "index": 234, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000235", "source": "data/demo/so2sat_test_500.h5", "index": 235, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000236", "source": "data/demo/so2sat_test_500.h5", "index": 236, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000237", "source": "data/demo/so2sat_test_500.h5", "index": 237, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000238", "source": "data/demo/so2sat_test_500.h5", "index": 238, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000239", "source": "data/demo/so2sat_test_500.h5", "index": 239, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000240", "source": "data/demo/so2sat_test_500.h5", "index": 240, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000241", "source": "data/demo/so2sat_test_500.h5", "index": 241, "label": 4, "class_name": "Open mid-rise", "split": "test"}
+{"sample_id": "testing:000242", "source": "data/demo/so2sat_test_500.h5", "index": 242, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000243", "source": "data/demo/so2sat_test_500.h5", "index": 243, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000244", "source": "data/demo/so2sat_test_500.h5", "index": 244, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000245", "source": "data/demo/so2sat_test_500.h5", "index": 245, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000246", "source": "data/demo/so2sat_test_500.h5", "index": 246, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000247", "source": "data/demo/so2sat_test_500.h5", "index": 247, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000248", "source": "data/demo/so2sat_test_500.h5", "index": 248, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000249", "source": "data/demo/so2sat_test_500.h5", "index": 249, "label": 11, "class_name": "Scattered trees", "split": "test"}
+{"sample_id": "testing:000250", "source": "data/demo/so2sat_test_500.h5", "index": 250, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000251", "source": "data/demo/so2sat_test_500.h5", "index": 251, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000252", "source": "data/demo/so2sat_test_500.h5", "index": 252, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000253", "source": "data/demo/so2sat_test_500.h5", "index": 253, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000254", "source": "data/demo/so2sat_test_500.h5", "index": 254, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000255", "source": "data/demo/so2sat_test_500.h5", "index": 255, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000256", "source": "data/demo/so2sat_test_500.h5", "index": 256, "label": 11, "class_name": "Scattered trees", "split": "test"}
+{"sample_id": "testing:000257", "source": "data/demo/so2sat_test_500.h5", "index": 257, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000258", "source": "data/demo/so2sat_test_500.h5", "index": 258, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000259", "source": "data/demo/so2sat_test_500.h5", "index": 259, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000260", "source": "data/demo/so2sat_test_500.h5", "index": 260, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000261", "source": "data/demo/so2sat_test_500.h5", "index": 261, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000262", "source": "data/demo/so2sat_test_500.h5", "index": 262, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000263", "source": "data/demo/so2sat_test_500.h5", "index": 263, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000264", "source": "data/demo/so2sat_test_500.h5", "index": 264, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000265", "source": "data/demo/so2sat_test_500.h5", "index": 265, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000266", "source": "data/demo/so2sat_test_500.h5", "index": 266, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000267", "source": "data/demo/so2sat_test_500.h5", "index": 267, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000268", "source": "data/demo/so2sat_test_500.h5", "index": 268, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000269", "source": "data/demo/so2sat_test_500.h5", "index": 269, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000270", "source": "data/demo/so2sat_test_500.h5", "index": 270, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000271", "source": "data/demo/so2sat_test_500.h5", "index": 271, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000272", "source": "data/demo/so2sat_test_500.h5", "index": 272, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000273", "source": "data/demo/so2sat_test_500.h5", "index": 273, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000274", "source": "data/demo/so2sat_test_500.h5", "index": 274, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000275", "source": "data/demo/so2sat_test_500.h5", "index": 275, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000276", "source": "data/demo/so2sat_test_500.h5", "index": 276, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000277", "source": "data/demo/so2sat_test_500.h5", "index": 277, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000278", "source": "data/demo/so2sat_test_500.h5", "index": 278, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000279", "source": "data/demo/so2sat_test_500.h5", "index": 279, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000280", "source": "data/demo/so2sat_test_500.h5", "index": 280, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000281", "source": "data/demo/so2sat_test_500.h5", "index": 281, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000282", "source": "data/demo/so2sat_test_500.h5", "index": 282, "label": 14, "class_name": "Bare rock or paved", "split": "test"}
+{"sample_id": "testing:000283", "source": "data/demo/so2sat_test_500.h5", "index": 283, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000284", "source": "data/demo/so2sat_test_500.h5", "index": 284, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000285", "source": "data/demo/so2sat_test_500.h5", "index": 285, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000286", "source": "data/demo/so2sat_test_500.h5", "index": 286, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000287", "source": "data/demo/so2sat_test_500.h5", "index": 287, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000288", "source": "data/demo/so2sat_test_500.h5", "index": 288, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000289", "source": "data/demo/so2sat_test_500.h5", "index": 289, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000290", "source": "data/demo/so2sat_test_500.h5", "index": 290, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000291", "source": "data/demo/so2sat_test_500.h5", "index": 291, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000292", "source": "data/demo/so2sat_test_500.h5", "index": 292, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000293", "source": "data/demo/so2sat_test_500.h5", "index": 293, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000294", "source": "data/demo/so2sat_test_500.h5", "index": 294, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000295", "source": "data/demo/so2sat_test_500.h5", "index": 295, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000296", "source": "data/demo/so2sat_test_500.h5", "index": 296, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000297", "source": "data/demo/so2sat_test_500.h5", "index": 297, "label": 14, "class_name": "Bare rock or paved", "split": "test"}
+{"sample_id": "testing:000298", "source": "data/demo/so2sat_test_500.h5", "index": 298, "label": 11, "class_name": "Scattered trees", "split": "test"}
+{"sample_id": "testing:000299", "source": "data/demo/so2sat_test_500.h5", "index": 299, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000300", "source": "data/demo/so2sat_test_500.h5", "index": 300, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000301", "source": "data/demo/so2sat_test_500.h5", "index": 301, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000302", "source": "data/demo/so2sat_test_500.h5", "index": 302, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000303", "source": "data/demo/so2sat_test_500.h5", "index": 303, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000304", "source": "data/demo/so2sat_test_500.h5", "index": 304, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000305", "source": "data/demo/so2sat_test_500.h5", "index": 305, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000306", "source": "data/demo/so2sat_test_500.h5", "index": 306, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000307", "source": "data/demo/so2sat_test_500.h5", "index": 307, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000308", "source": "data/demo/so2sat_test_500.h5", "index": 308, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000309", "source": "data/demo/so2sat_test_500.h5", "index": 309, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000310", "source": "data/demo/so2sat_test_500.h5", "index": 310, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000311", "source": "data/demo/so2sat_test_500.h5", "index": 311, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000312", "source": "data/demo/so2sat_test_500.h5", "index": 312, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000313", "source": "data/demo/so2sat_test_500.h5", "index": 313, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000314", "source": "data/demo/so2sat_test_500.h5", "index": 314, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000315", "source": "data/demo/so2sat_test_500.h5", "index": 315, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000316", "source": "data/demo/so2sat_test_500.h5", "index": 316, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000317", "source": "data/demo/so2sat_test_500.h5", "index": 317, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000318", "source": "data/demo/so2sat_test_500.h5", "index": 318, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000319", "source": "data/demo/so2sat_test_500.h5", "index": 319, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000320", "source": "data/demo/so2sat_test_500.h5", "index": 320, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000321", "source": "data/demo/so2sat_test_500.h5", "index": 321, "label": 4, "class_name": "Open mid-rise", "split": "test"}
+{"sample_id": "testing:000322", "source": "data/demo/so2sat_test_500.h5", "index": 322, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000323", "source": "data/demo/so2sat_test_500.h5", "index": 323, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000324", "source": "data/demo/so2sat_test_500.h5", "index": 324, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000325", "source": "data/demo/so2sat_test_500.h5", "index": 325, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000326", "source": "data/demo/so2sat_test_500.h5", "index": 326, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000327", "source": "data/demo/so2sat_test_500.h5", "index": 327, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000328", "source": "data/demo/so2sat_test_500.h5", "index": 328, "label": 14, "class_name": "Bare rock or paved", "split": "test"}
+{"sample_id": "testing:000329", "source": "data/demo/so2sat_test_500.h5", "index": 329, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000330", "source": "data/demo/so2sat_test_500.h5", "index": 330, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000331", "source": "data/demo/so2sat_test_500.h5", "index": 331, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000332", "source": "data/demo/so2sat_test_500.h5", "index": 332, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000333", "source": "data/demo/so2sat_test_500.h5", "index": 333, "label": 0, "class_name": "Compact high-rise", "split": "test"}
+{"sample_id": "testing:000334", "source": "data/demo/so2sat_test_500.h5", "index": 334, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000335", "source": "data/demo/so2sat_test_500.h5", "index": 335, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000336", "source": "data/demo/so2sat_test_500.h5", "index": 336, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000337", "source": "data/demo/so2sat_test_500.h5", "index": 337, "label": 11, "class_name": "Scattered trees", "split": "test"}
+{"sample_id": "testing:000338", "source": "data/demo/so2sat_test_500.h5", "index": 338, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000339", "source": "data/demo/so2sat_test_500.h5", "index": 339, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000340", "source": "data/demo/so2sat_test_500.h5", "index": 340, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000341", "source": "data/demo/so2sat_test_500.h5", "index": 341, "label": 4, "class_name": "Open mid-rise", "split": "test"}
+{"sample_id": "testing:000342", "source": "data/demo/so2sat_test_500.h5", "index": 342, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000343", "source": "data/demo/so2sat_test_500.h5", "index": 343, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000344", "source": "data/demo/so2sat_test_500.h5", "index": 344, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000345", "source": "data/demo/so2sat_test_500.h5", "index": 345, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000346", "source": "data/demo/so2sat_test_500.h5", "index": 346, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000347", "source": "data/demo/so2sat_test_500.h5", "index": 347, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000348", "source": "data/demo/so2sat_test_500.h5", "index": 348, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000349", "source": "data/demo/so2sat_test_500.h5", "index": 349, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000350", "source": "data/demo/so2sat_test_500.h5", "index": 350, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000351", "source": "data/demo/so2sat_test_500.h5", "index": 351, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000352", "source": "data/demo/so2sat_test_500.h5", "index": 352, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000353", "source": "data/demo/so2sat_test_500.h5", "index": 353, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000354", "source": "data/demo/so2sat_test_500.h5", "index": 354, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000355", "source": "data/demo/so2sat_test_500.h5", "index": 355, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000356", "source": "data/demo/so2sat_test_500.h5", "index": 356, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000357", "source": "data/demo/so2sat_test_500.h5", "index": 357, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000358", "source": "data/demo/so2sat_test_500.h5", "index": 358, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000359", "source": "data/demo/so2sat_test_500.h5", "index": 359, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000360", "source": "data/demo/so2sat_test_500.h5", "index": 360, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000361", "source": "data/demo/so2sat_test_500.h5", "index": 361, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000362", "source": "data/demo/so2sat_test_500.h5", "index": 362, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000363", "source": "data/demo/so2sat_test_500.h5", "index": 363, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000364", "source": "data/demo/so2sat_test_500.h5", "index": 364, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000365", "source": "data/demo/so2sat_test_500.h5", "index": 365, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000366", "source": "data/demo/so2sat_test_500.h5", "index": 366, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000367", "source": "data/demo/so2sat_test_500.h5", "index": 367, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000368", "source": "data/demo/so2sat_test_500.h5", "index": 368, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000369", "source": "data/demo/so2sat_test_500.h5", "index": 369, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000370", "source": "data/demo/so2sat_test_500.h5", "index": 370, "label": 4, "class_name": "Open mid-rise", "split": "test"}
+{"sample_id": "testing:000371", "source": "data/demo/so2sat_test_500.h5", "index": 371, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000372", "source": "data/demo/so2sat_test_500.h5", "index": 372, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000373", "source": "data/demo/so2sat_test_500.h5", "index": 373, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000374", "source": "data/demo/so2sat_test_500.h5", "index": 374, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000375", "source": "data/demo/so2sat_test_500.h5", "index": 375, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000376", "source": "data/demo/so2sat_test_500.h5", "index": 376, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000377", "source": "data/demo/so2sat_test_500.h5", "index": 377, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000378", "source": "data/demo/so2sat_test_500.h5", "index": 378, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000379", "source": "data/demo/so2sat_test_500.h5", "index": 379, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000380", "source": "data/demo/so2sat_test_500.h5", "index": 380, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000381", "source": "data/demo/so2sat_test_500.h5", "index": 381, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000382", "source": "data/demo/so2sat_test_500.h5", "index": 382, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000383", "source": "data/demo/so2sat_test_500.h5", "index": 383, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000384", "source": "data/demo/so2sat_test_500.h5", "index": 384, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000385", "source": "data/demo/so2sat_test_500.h5", "index": 385, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000386", "source": "data/demo/so2sat_test_500.h5", "index": 386, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000387", "source": "data/demo/so2sat_test_500.h5", "index": 387, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000388", "source": "data/demo/so2sat_test_500.h5", "index": 388, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000389", "source": "data/demo/so2sat_test_500.h5", "index": 389, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000390", "source": "data/demo/so2sat_test_500.h5", "index": 390, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000391", "source": "data/demo/so2sat_test_500.h5", "index": 391, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000392", "source": "data/demo/so2sat_test_500.h5", "index": 392, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000393", "source": "data/demo/so2sat_test_500.h5", "index": 393, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000394", "source": "data/demo/so2sat_test_500.h5", "index": 394, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000395", "source": "data/demo/so2sat_test_500.h5", "index": 395, "label": 6, "class_name": "Lightweight low-rise", "split": "test"}
+{"sample_id": "testing:000396", "source": "data/demo/so2sat_test_500.h5", "index": 396, "label": 0, "class_name": "Compact high-rise", "split": "test"}
+{"sample_id": "testing:000397", "source": "data/demo/so2sat_test_500.h5", "index": 397, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000398", "source": "data/demo/so2sat_test_500.h5", "index": 398, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000399", "source": "data/demo/so2sat_test_500.h5", "index": 399, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000400", "source": "data/demo/so2sat_test_500.h5", "index": 400, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000401", "source": "data/demo/so2sat_test_500.h5", "index": 401, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000402", "source": "data/demo/so2sat_test_500.h5", "index": 402, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000403", "source": "data/demo/so2sat_test_500.h5", "index": 403, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000404", "source": "data/demo/so2sat_test_500.h5", "index": 404, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000405", "source": "data/demo/so2sat_test_500.h5", "index": 405, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000406", "source": "data/demo/so2sat_test_500.h5", "index": 406, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000407", "source": "data/demo/so2sat_test_500.h5", "index": 407, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000408", "source": "data/demo/so2sat_test_500.h5", "index": 408, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000409", "source": "data/demo/so2sat_test_500.h5", "index": 409, "label": 0, "class_name": "Compact high-rise", "split": "test"}
+{"sample_id": "testing:000410", "source": "data/demo/so2sat_test_500.h5", "index": 410, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000411", "source": "data/demo/so2sat_test_500.h5", "index": 411, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000412", "source": "data/demo/so2sat_test_500.h5", "index": 412, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000413", "source": "data/demo/so2sat_test_500.h5", "index": 413, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000414", "source": "data/demo/so2sat_test_500.h5", "index": 414, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000415", "source": "data/demo/so2sat_test_500.h5", "index": 415, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000416", "source": "data/demo/so2sat_test_500.h5", "index": 416, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000417", "source": "data/demo/so2sat_test_500.h5", "index": 417, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000418", "source": "data/demo/so2sat_test_500.h5", "index": 418, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000419", "source": "data/demo/so2sat_test_500.h5", "index": 419, "label": 11, "class_name": "Scattered trees", "split": "test"}
+{"sample_id": "testing:000420", "source": "data/demo/so2sat_test_500.h5", "index": 420, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000421", "source": "data/demo/so2sat_test_500.h5", "index": 421, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000422", "source": "data/demo/so2sat_test_500.h5", "index": 422, "label": 4, "class_name": "Open mid-rise", "split": "test"}
+{"sample_id": "testing:000423", "source": "data/demo/so2sat_test_500.h5", "index": 423, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000424", "source": "data/demo/so2sat_test_500.h5", "index": 424, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000425", "source": "data/demo/so2sat_test_500.h5", "index": 425, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000426", "source": "data/demo/so2sat_test_500.h5", "index": 426, "label": 6, "class_name": "Lightweight low-rise", "split": "test"}
+{"sample_id": "testing:000427", "source": "data/demo/so2sat_test_500.h5", "index": 427, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000428", "source": "data/demo/so2sat_test_500.h5", "index": 428, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000429", "source": "data/demo/so2sat_test_500.h5", "index": 429, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000430", "source": "data/demo/so2sat_test_500.h5", "index": 430, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000431", "source": "data/demo/so2sat_test_500.h5", "index": 431, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000432", "source": "data/demo/so2sat_test_500.h5", "index": 432, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000433", "source": "data/demo/so2sat_test_500.h5", "index": 433, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000434", "source": "data/demo/so2sat_test_500.h5", "index": 434, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000435", "source": "data/demo/so2sat_test_500.h5", "index": 435, "label": 6, "class_name": "Lightweight low-rise", "split": "test"}
+{"sample_id": "testing:000436", "source": "data/demo/so2sat_test_500.h5", "index": 436, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000437", "source": "data/demo/so2sat_test_500.h5", "index": 437, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000438", "source": "data/demo/so2sat_test_500.h5", "index": 438, "label": 4, "class_name": "Open mid-rise", "split": "test"}
+{"sample_id": "testing:000439", "source": "data/demo/so2sat_test_500.h5", "index": 439, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000440", "source": "data/demo/so2sat_test_500.h5", "index": 440, "label": 4, "class_name": "Open mid-rise", "split": "test"}
+{"sample_id": "testing:000441", "source": "data/demo/so2sat_test_500.h5", "index": 441, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000442", "source": "data/demo/so2sat_test_500.h5", "index": 442, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000443", "source": "data/demo/so2sat_test_500.h5", "index": 443, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000444", "source": "data/demo/so2sat_test_500.h5", "index": 444, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000445", "source": "data/demo/so2sat_test_500.h5", "index": 445, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000446", "source": "data/demo/so2sat_test_500.h5", "index": 446, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000447", "source": "data/demo/so2sat_test_500.h5", "index": 447, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000448", "source": "data/demo/so2sat_test_500.h5", "index": 448, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000449", "source": "data/demo/so2sat_test_500.h5", "index": 449, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000450", "source": "data/demo/so2sat_test_500.h5", "index": 450, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000451", "source": "data/demo/so2sat_test_500.h5", "index": 451, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000452", "source": "data/demo/so2sat_test_500.h5", "index": 452, "label": 9, "class_name": "Heavy industry", "split": "test"}
+{"sample_id": "testing:000453", "source": "data/demo/so2sat_test_500.h5", "index": 453, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000454", "source": "data/demo/so2sat_test_500.h5", "index": 454, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000455", "source": "data/demo/so2sat_test_500.h5", "index": 455, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000456", "source": "data/demo/so2sat_test_500.h5", "index": 456, "label": 6, "class_name": "Lightweight low-rise", "split": "test"}
+{"sample_id": "testing:000457", "source": "data/demo/so2sat_test_500.h5", "index": 457, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000458", "source": "data/demo/so2sat_test_500.h5", "index": 458, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000459", "source": "data/demo/so2sat_test_500.h5", "index": 459, "label": 16, "class_name": "Water", "split": "test"}
+{"sample_id": "testing:000460", "source": "data/demo/so2sat_test_500.h5", "index": 460, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000461", "source": "data/demo/so2sat_test_500.h5", "index": 461, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000462", "source": "data/demo/so2sat_test_500.h5", "index": 462, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000463", "source": "data/demo/so2sat_test_500.h5", "index": 463, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000464", "source": "data/demo/so2sat_test_500.h5", "index": 464, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000465", "source": "data/demo/so2sat_test_500.h5", "index": 465, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000466", "source": "data/demo/so2sat_test_500.h5", "index": 466, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000467", "source": "data/demo/so2sat_test_500.h5", "index": 467, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000468", "source": "data/demo/so2sat_test_500.h5", "index": 468, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000469", "source": "data/demo/so2sat_test_500.h5", "index": 469, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000470", "source": "data/demo/so2sat_test_500.h5", "index": 470, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000471", "source": "data/demo/so2sat_test_500.h5", "index": 471, "label": 6, "class_name": "Lightweight low-rise", "split": "test"}
+{"sample_id": "testing:000472", "source": "data/demo/so2sat_test_500.h5", "index": 472, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000473", "source": "data/demo/so2sat_test_500.h5", "index": 473, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000474", "source": "data/demo/so2sat_test_500.h5", "index": 474, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000475", "source": "data/demo/so2sat_test_500.h5", "index": 475, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000476", "source": "data/demo/so2sat_test_500.h5", "index": 476, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000477", "source": "data/demo/so2sat_test_500.h5", "index": 477, "label": 1, "class_name": "Compact mid-rise", "split": "test"}
+{"sample_id": "testing:000478", "source": "data/demo/so2sat_test_500.h5", "index": 478, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000479", "source": "data/demo/so2sat_test_500.h5", "index": 479, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000480", "source": "data/demo/so2sat_test_500.h5", "index": 480, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000481", "source": "data/demo/so2sat_test_500.h5", "index": 481, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000482", "source": "data/demo/so2sat_test_500.h5", "index": 482, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000483", "source": "data/demo/so2sat_test_500.h5", "index": 483, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000484", "source": "data/demo/so2sat_test_500.h5", "index": 484, "label": 3, "class_name": "Open high-rise", "split": "test"}
+{"sample_id": "testing:000485", "source": "data/demo/so2sat_test_500.h5", "index": 485, "label": 10, "class_name": "Dense trees", "split": "test"}
+{"sample_id": "testing:000486", "source": "data/demo/so2sat_test_500.h5", "index": 486, "label": 15, "class_name": "Bare soil or sand", "split": "test"}
+{"sample_id": "testing:000487", "source": "data/demo/so2sat_test_500.h5", "index": 487, "label": 12, "class_name": "Bush, scrub", "split": "test"}
+{"sample_id": "testing:000488", "source": "data/demo/so2sat_test_500.h5", "index": 488, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000489", "source": "data/demo/so2sat_test_500.h5", "index": 489, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000490", "source": "data/demo/so2sat_test_500.h5", "index": 490, "label": 5, "class_name": "Open low-rise", "split": "test"}
+{"sample_id": "testing:000491", "source": "data/demo/so2sat_test_500.h5", "index": 491, "label": 11, "class_name": "Scattered trees", "split": "test"}
+{"sample_id": "testing:000492", "source": "data/demo/so2sat_test_500.h5", "index": 492, "label": 6, "class_name": "Lightweight low-rise", "split": "test"}
+{"sample_id": "testing:000493", "source": "data/demo/so2sat_test_500.h5", "index": 493, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000494", "source": "data/demo/so2sat_test_500.h5", "index": 494, "label": 2, "class_name": "Compact low-rise", "split": "test"}
+{"sample_id": "testing:000495", "source": "data/demo/so2sat_test_500.h5", "index": 495, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000496", "source": "data/demo/so2sat_test_500.h5", "index": 496, "label": 7, "class_name": "Large low-rise", "split": "test"}
+{"sample_id": "testing:000497", "source": "data/demo/so2sat_test_500.h5", "index": 497, "label": 13, "class_name": "Low plants", "split": "test"}
+{"sample_id": "testing:000498", "source": "data/demo/so2sat_test_500.h5", "index": 498, "label": 8, "class_name": "Sparsely built", "split": "test"}
+{"sample_id": "testing:000499", "source": "data/demo/so2sat_test_500.h5", "index": 499, "label": 10, "class_name": "Dense trees", "split": "test"}

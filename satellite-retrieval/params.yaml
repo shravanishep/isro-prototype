@@ -11,7 +11,6 @@ training:
   patience: 3
   max_samples: null
 index:
-  model: contrastive
   split: test
   batch_size: 64
 evaluation:

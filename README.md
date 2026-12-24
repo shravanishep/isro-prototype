@@ -4,7 +4,7 @@ TerraMatch is an educational machine-learning and MLOps project for Problem Stat
 
 ## Models
 
-The terramatch-v2 branch contains the updated implementation. The existing prototype remains recoverable in Git history and branch main. Local So2Sat archives are not committed.
+The updated implementation is on `terramatch-v2` and is mirrored to `main` for the Streamlit Community Cloud deployment. Local So2Sat archives are not committed.
 
 1. **ResNet18 baseline:** ImageNet-pretrained ResNet18 with its classifier removed, producing L2-normalized 512-dimensional features. SAR is represented by VV, VH, and their mean; multispectral is compressed to RGB. This baseline has no task-specific contrastive training.
 2. **Contrastive CNN:** Small, modality-specific CNNs for optical RGB (3 channels), SAR VV/VH (2 channels), and Sentinel-2 multispectral (10 channels), projecting to a shared normalized 128-dimensional space. Paired patches are positives; same-label non-pairs are masked from InfoNCE negatives.
@@ -38,36 +38,38 @@ Preparation checks disk space, extracts beside the original archives, validates 
     # Small smoke-training run
     python -m src.train --max-samples 512 --epochs 1 --batch-size 16
 
-    # Default local training
-    python -m src.train
+    # Full training: up to 8 epochs with early stopping
+    python -m src.train --epochs 8 --batch-size 32 --learning-rate 0.001 --weight-decay 0.0001 --temperature 0.1 --patience 3 --seed 42
 
     # Build test-gallery indexes
     python -m src.build_index --model contrastive --split test
     python -m src.build_index --model baseline --split test
 
-    # Complete held-out evaluation or a smaller smoke evaluation
+    # Full test evaluation or a 1,000-query held-out sample
     python -m src.evaluate
-    python -m src.evaluate --max-test-samples 128
+    python -m src.evaluate --max-test-samples 1000
     streamlit run app.py
 
 ## Deploy on Streamlit Community Cloud
 
-Choose branch `main` (or `terramatch-v2`) and main file `satellite-retrieval/app.py`. The app uses its nearby lightweight `requirements.txt` and opens with a 64-record So2Sat-LCZ42 v4 test subset and precomputed FAISS indexes. The full 24,188-record test gallery and training archives stay in the local MLOps workspace.
+Choose branch `main` (or `terramatch-v2`) and main file `satellite-retrieval/app.py`. The app uses its nearby lightweight `requirements.txt` and opens with a 500-record So2Sat-LCZ42 v4 test subset and precomputed FAISS indexes. The full 24,188-record test gallery and training archives stay in the local MLOps workspace.
 
 All seven directions are supported: Optical→Optical, SAR→SAR, Multispectral→Multispectral, Optical→SAR, SAR→Optical, Optical→Multispectral, and Multispectral→Optical. Same-modal search excludes the query sample. Cross-modal search includes its paired counterpart; relevance is matching LCZ class, not sample identity. Cosine similarity is not a probability.
 
 Recall divides by all relevant labels in the gallery. AP@K divides the sum of precision at relevant ranks up to K by min(relevant gallery count, K). Evaluation records per-query embedding, FAISS search, and end-to-end latency.
 
-### Executed smoke comparison
+### Completed training and sampled evaluation
 
-The completed local smoke evaluation used the first 64 records from the held-out testing file, with both models and all seven directions under the same conditions. These numbers verify the pipeline and are not the full test-set result:
+The contrastive model trained on all 19,295 training pairs and validated on 4,824 pairs for 8 epochs on CPU. It used AdamW (learning rate 0.001, weight decay 0.0001), batch size 32, temperature 0.1, seed 42, and patience 3. Best validation loss was 0.67125 at epoch 7; training took 1,061.7 seconds.
 
-| Model | Same-modal mean F1@5 | Cross-modal mean F1@5 |
-|---|---:|---:|
-| ResNet18 baseline | 0.2217 | 0.2515 |
-| Contrastive CNN | 0.2583 | 0.1550 |
+The held-out comparison below uses 1,000 queries from `testing.h5` and a 1,000-record gallery. It covers all seven directions and is a sampled evaluation, not a full 24,188-query benchmark:
 
-The contrastive model did not outperform the baseline on this small cross-modal smoke subset. Full 24,188-query evaluation is still needed for a reportable benchmark comparison.
+| Model | Same-modal mean F1@5 | Cross-modal mean F1@5 | Same-modal mean F1@10 | Cross-modal mean F1@10 |
+|---|---:|---:|---:|---:|
+| ResNet18 baseline | 0.0425 | 0.0436 | 0.0738 | 0.0684 |
+| Contrastive CNN | 0.0803 | 0.0739 | 0.1334 | 0.1251 |
+
+On this sample, the contrastive encoder improved average F1 over the baseline for both same-modal and cross-modal retrieval. Full results and latency are in `satellite-retrieval/artifacts/metrics/`.
 
 ## MLOps
 
@@ -90,6 +92,6 @@ For CPU Docker deployment, run docker compose up --build from satellite-retrieva
 
 ## Artifacts and limitations
 
-The split manifest, training curves, metrics, and plots are generated locally. No numerical performance is claimed until evaluation has actually run. Full training and complete test evaluation can be CPU-intensive. A Kaggle/Colab GPU may be appropriate; copy checkpoints and reports back into satellite-retrieval/artifacts/.
+The split manifest, training curves, metrics, and plots are checked in with this run. The Streamlit Cloud app packages 500 real test pairs and their baseline/contrastive indexes; benchmark numbers above use 1,000 held-out queries. A full 24,188-query evaluation is still available with `python -m src.evaluate`.
 
 Known limitations: custom validation split; possible geographic leakage; 32×32 source resolution; simple InfoNCE objective; compatible multi-band input required for uploads.

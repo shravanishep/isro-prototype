@@ -119,7 +119,7 @@ def get_demo_gallery(model_name, modality):
 
 def render_demo_retrieval(candidates):
     st.info(
-        "This cloud demo uses 64 paired samples from the real So2Sat-LCZ42 test split. "
+        f"This cloud demo uses {len(candidates):,} paired samples from the real So2Sat-LCZ42 test split. "
         "The full 24,188-sample test gallery stays in the local MLOps workspace."
     )
     controls = st.columns(4)
@@ -128,7 +128,10 @@ def render_demo_retrieval(candidates):
     model_name = controls[2].selectbox("Model", ["contrastive", "baseline"])
     top_k = controls[3].segmented_control("Results", [5, 10], default=5)
     if model_name == "contrastive":
-        st.warning("The available contrastive checkpoint is a one-epoch smoke run; use these results to demonstrate the workflow, not model quality.")
+        history_path = ROOT / "data" / "demo" / "models" / "training_history.json"
+        if history_path.is_file():
+            history = json.loads(history_path.read_text(encoding="utf-8"))
+            st.caption(f"Contrastive checkpoint training log: {len(history)} completed epochs on the paired training split.")
     selected = st.selectbox(
         "So2Sat test sample",
         range(len(candidates)),
@@ -147,7 +150,7 @@ def render_demo_retrieval(candidates):
         show_sample(query_array, query_modality, f"{query_modality.title()} · {row['class_name']}")
     with result_col:
         st.subheader("Ranked matches")
-        st.caption(f"{model_name.title()} embeddings · So2Sat-LCZ42 · 64-sample cloud gallery")
+        st.caption(f"{model_name.title()} embeddings · So2Sat-LCZ42 · {len(candidates):,}-sample cloud gallery")
         tiles = st.columns(min(5, len(results))) if results else []
         for position, result in enumerate(results):
             target_sar, target_optical = read_pair(
@@ -407,16 +410,19 @@ elif page == "Model performance":
         metadata_path = ARTIFACTS / "metrics" / "evaluation_metadata.json"
         if metadata_path.exists():
             meta = json.loads(metadata_path.read_text(encoding="utf-8"))
-            if meta.get("scope") == "smoke subset":
+            if meta.get("query_count", 0) < 24188:
                 st.warning(
-                    f"Smoke evaluation on {meta['query_count']} held-out samples. Run the full evaluation before reporting benchmark performance.",
+                    f"Sampled held-out evaluation on {meta['query_count']:,} queries. The full test split contains 24,188 records.",
                     icon=":material/info:",
                 )
         detail = frame[~frame["direction"].str.startswith("aggregate")]
         st.subheader("F1@5 by retrieval direction")
         render_progress_groups(detail, "f1@5")
-        st.subheader("Precision, recall, and mAP@10")
-        render_html_table(detail[["direction", "model", "precision@10", "recall@10", "map@10"]])
+        st.subheader("Precision, recall, F1, and mAP at K")
+        render_html_table(detail[[
+            "direction", "model", "precision@5", "recall@5", "f1@5", "map@5",
+            "precision@10", "recall@10", "f1@10", "map@10",
+        ]])
         st.subheader("End-to-end latency")
         render_progress_groups(detail, "average_end_to_end_seconds")
         history_path = ARTIFACTS / "models" / "training_history.json"
@@ -441,5 +447,6 @@ else:
     st.write(f"MLflow local database: {'available' if (ROOT / 'mlflow.db').exists() else 'no local runs yet'}")
     if summary_path.exists():
         if using_deployment_demo():
-            st.info("Cloud retrieval uses the packaged 64-sample So2Sat test subset; the split summary below describes the full local experiment.")
+            _, demo_metadata = get_demo_gallery("contrastive", "optical")
+            st.info(f"Cloud retrieval uses the packaged {len(demo_metadata):,}-sample So2Sat test subset; the split summary below describes the full local experiment.")
         st.json(json.loads(summary_path.read_text(encoding="utf-8")))

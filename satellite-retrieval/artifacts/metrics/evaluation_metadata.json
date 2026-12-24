@@ -1,8 +1,8 @@
 {
   "dataset": "So2Sat-LCZ42-v4",
   "split": "testing.h5",
-  "query_count": 64,
-  "scope": "smoke subset",
+  "query_count": 1000,
+  "scope": "sampled held-out evaluation",
   "ap_at_k": "sum precision at relevant ranks up to K divided by min(total relevant gallery items, K)",
   "same_modal_query_excluded": true,
   "cross_modal_aligned_counterpart_in_gallery": true

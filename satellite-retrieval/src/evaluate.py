@@ -152,7 +152,7 @@ def main():
     (METRICS_DIR / "evaluation_results.json").write_text(json.dumps(records, indent=2), encoding="utf-8")
     (METRICS_DIR / "evaluation_metadata.json").write_text(json.dumps({
         "dataset": "So2Sat-LCZ42-v4", "split": "testing.h5", "query_count": len(rows),
-        "scope": "smoke subset" if args.max_test_samples else "full held-out test set",
+        "scope": "sampled held-out evaluation" if args.max_test_samples else "full held-out test set",
         "ap_at_k": "sum precision at relevant ranks up to K divided by min(total relevant gallery items, K)",
         "same_modal_query_excluded": True, "cross_modal_aligned_counterpart_in_gallery": True,
     }, indent=2), encoding="utf-8")

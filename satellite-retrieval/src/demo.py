@@ -18,12 +18,35 @@ DEMO_MODALITIES = ("optical", "sar", "multispectral")
 
 def demo_gallery_available() -> bool:
     """Check that the sample manifest, HDF5 pair, and all indexes are packaged."""
-    needed = [DEMO_DIR / "manifest.jsonl", DEMO_DIR / "so2sat_test_64.h5"]
+    manifest_path = DEMO_DIR / "manifest.jsonl"
+    if not manifest_path.is_file():
+        return False
+    try:
+        rows = [json.loads(line) for line in manifest_path.read_text(encoding="utf-8").splitlines() if line]
+        if len(rows) < 5:
+            return False
+        source = Path(rows[0]["source"])
+        if not source.is_absolute():
+            source = ROOT / source
+        if not source.is_file() or any(row["source"] != rows[0]["source"] for row in rows):
+            return False
+    except (OSError, KeyError, json.JSONDecodeError):
+        return False
     for model_name in DEMO_MODELS:
         for modality in DEMO_MODALITIES:
             stem = f"{model_name}_{modality}"
-            needed.extend((DEMO_INDEX_DIR / f"{stem}.faiss", DEMO_INDEX_DIR / f"{stem}.json"))
-    return all(path.is_file() for path in needed)
+            index_path = DEMO_INDEX_DIR / f"{stem}.faiss"
+            metadata_path = DEMO_INDEX_DIR / f"{stem}.json"
+            if not index_path.is_file() or not metadata_path.is_file():
+                return False
+            try:
+                if faiss.read_index(str(index_path)).ntotal != len(rows):
+                    return False
+                if len(json.loads(metadata_path.read_text(encoding="utf-8"))) != len(rows):
+                    return False
+            except (OSError, json.JSONDecodeError, RuntimeError):
+                return False
+    return True
 
 
 def load_demo_gallery(model_name: str, modality: str):

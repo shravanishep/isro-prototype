@@ -19,20 +19,20 @@ MODEL_NAMES = ("baseline", "contrastive")
 MODALITIES = ("optical", "sar", "multispectral")
 
 
-def package_demo(limit: int = 64) -> dict:
+def package_demo(limit: int = 500) -> dict:
     """Write a compact paired HDF5 subset, manifests, and matching FAISS indexes."""
-    if limit != 64:
-        raise ValueError("The deployed demo bundle is configured for 64 samples")
+    if limit < 5:
+        raise ValueError("The deployment gallery must contain at least five samples")
     source_h5 = DATA_RAW / "testing.h5"
     if not source_h5.is_file():
         raise FileNotFoundError(f"Missing So2Sat test data: {source_h5}")
 
     canonical_path = INDEX_DIR / "contrastive_optical.json"
     if not canonical_path.is_file():
-        raise FileNotFoundError("Build the smoke test indexes before packaging the demo")
+        raise FileNotFoundError("Build the contrastive test index before packaging the demo")
     canonical = json.loads(canonical_path.read_text(encoding="utf-8"))[:limit]
-    if len(canonical) < 5:
-        raise ValueError("The contrastive optical index has fewer than five samples")
+    if len(canonical) != limit:
+        raise ValueError(f"Requested {limit} gallery samples but the contrastive optical index has {len(canonical)}")
     sample_ids = [item["sample_id"] for item in canonical]
     source_indices = [int(item["sample_index"]) for item in canonical]
     if source_indices != sorted(set(source_indices)):
@@ -45,6 +45,8 @@ def package_demo(limit: int = 64) -> dict:
             if not metadata_path.is_file() or not index_path.is_file():
                 raise FileNotFoundError(f"Missing index pair for {model_name}/{modality}")
             metadata = json.loads(metadata_path.read_text(encoding="utf-8"))[:limit]
+            if len(metadata) != limit:
+                raise ValueError(f"The {model_name}/{modality} index has fewer than {limit} metadata rows")
             if [item["sample_id"] for item in metadata] != sample_ids:
                 raise ValueError(f"Sample order differs in the {model_name}/{modality} index")
             if faiss.read_index(str(index_path)).ntotal < len(metadata):
@@ -56,7 +58,8 @@ def package_demo(limit: int = 64) -> dict:
     demo_source = f"data/demo/{demo_h5.name}"
     with h5py.File(source_h5, "r") as source, h5py.File(demo_h5, "w") as target:
         for name in ("sen1", "sen2", "label"):
-            samples = np.asarray(source[name][source_indices], dtype=np.float32)
+            # Half precision keeps the real imagery compact for Git-based Cloud deploys.
+            samples = np.asarray(source[name][source_indices], dtype=np.float16)
             target.create_dataset(
                 name,
                 data=samples,
@@ -109,7 +112,7 @@ def package_demo(limit: int = 64) -> dict:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--limit", type=int, default=64)
+    parser.add_argument("--limit", type=int, default=500)
     args = parser.parse_args()
     print(json.dumps(package_demo(args.limit), indent=2))
 
