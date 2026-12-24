@@ -1,91 +1,88 @@
-"""Embedding utilities for the satellite retrieval prototype.
+"""Embedding entry points shared by indexing, evaluation, and uploaded imagery."""
 
-This module provides a shared ResNet18-based embedding function for optical
-and SAR tensors, along with file-level helpers for convenience.
-"""
+from __future__ import annotations
 
-from typing import Optional
+from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 import torch
-from torch import nn
-from torchvision.models import ResNet18_Weights, resnet18
 
-from src.config import DEVICE, EMBED_DIM, IMG_SIZE
-from src.preprocess import load_optical_tensor, load_sar_tensor
+from src.config import ARTIFACTS, DATA_PROCESSED
+from src.models import MultiModalContrastiveCNN, ResNet18Baseline
 
 
-_MODEL: Optional[nn.Module] = None
+@lru_cache(maxsize=2)
+def get_model(model_name: str = "baseline"):
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if model_name == "baseline":
+        model = ResNet18Baseline(pretrained=True)
+    elif model_name == "contrastive":
+        model = MultiModalContrastiveCNN()
+        checkpoint = ARTIFACTS / "models" / "contrastive_cnn.pt"
+        if not checkpoint.exists():
+            raise FileNotFoundError(f"Trained checkpoint not found: {checkpoint}")
+        model.load_state_dict(torch.load(checkpoint, map_location=device, weights_only=False)["model"])
+    else:
+        raise ValueError("model_name must be baseline or contrastive")
+    return model.to(device).eval(), device
 
 
-def get_model() -> nn.Module:
-	"""Return a lazily initialized pretrained ResNet18 feature extractor."""
-
-	global _MODEL
-	if _MODEL is None:
-		model = resnet18(weights=ResNet18_Weights.DEFAULT)
-		model.fc = nn.Identity()
-		model = model.to(DEVICE)
-		model.eval()
-		_MODEL = model
-	return _MODEL
-
-
-def embed_array(arr: np.ndarray) -> np.ndarray:
-	"""Embed a normalized 3-channel image array into a 512-d vector."""
-
-	if arr.shape != (3, IMG_SIZE, IMG_SIZE):
-		raise ValueError(f"Expected array shape (3, {IMG_SIZE}, {IMG_SIZE}), got {arr.shape}")
-
-	mean = torch.tensor([0.485, 0.456, 0.406], dtype=torch.float32).view(3, 1, 1)
-	std = torch.tensor([0.229, 0.224, 0.225], dtype=torch.float32).view(3, 1, 1)
-
-	tensor = torch.from_numpy(arr.astype(np.float32, copy=False))
-	tensor = (tensor - mean) / std
-	tensor = tensor.unsqueeze(0).to(DEVICE)
-
-	model = get_model()
-	with torch.no_grad():
-		embedding = model(tensor)
-
-	vector = embedding.squeeze(0).detach().cpu().numpy().astype(np.float32)
-	norm = float(np.linalg.norm(vector))
-	vector = vector / (norm + 1e-8)
-	return vector.astype(np.float32)
+def embed_array(array: np.ndarray, modality: str = "optical", model_name: str = "baseline") -> np.ndarray:
+    """Embed a CHW preprocessed array into a normalized 512-D or 128-D vector."""
+    model, device = get_model(model_name)
+    tensor = torch.as_tensor(np.asarray(array, dtype=np.float32)[None]).to(device)
+    with torch.no_grad():
+        if model_name == "contrastive":
+            output = model(tensor, modality)
+        else:
+            if modality == "sar":
+                if tensor.shape[1] != 2:
+                    raise ValueError("Baseline SAR input must contain VV and VH channels")
+                tensor = torch.stack([tensor[:, 1], tensor[:, 0], tensor.mean(dim=1)], dim=1)
+            elif modality == "multispectral":
+                tensor = tensor[:, [2, 1, 0]]
+            elif modality != "optical" or tensor.shape[1] != 3:
+                raise ValueError("Baseline optical input must have three channels")
+            low, high = tensor.amin(dim=(2, 3), keepdim=True), tensor.amax(dim=(2, 3), keepdim=True)
+            tensor = (tensor - low) / (high - low + 1e-6)
+            mean = torch.tensor([.485, .456, .406], device=device).view(1, 3, 1, 1)
+            std = torch.tensor([.229, .224, .225], device=device).view(1, 3, 1, 1)
+            output = model((tensor - mean) / std)
+    return output[0].cpu().numpy().astype(np.float32)
 
 
-def embed_optical_file(filepath: str) -> np.ndarray:
-	"""Load and embed an optical GeoTIFF file."""
+def embed_geotiff(filepath: str | Path, modality: str, model_name: str = "baseline") -> np.ndarray:
+    """Read compatible multi-band GeoTIFF data and apply modality preprocessing."""
+    import rasterio
 
-	return embed_array(load_optical_tensor(filepath))
+    from src.preprocess import (
+        preprocess_multispectral,
+        preprocess_optical,
+        preprocess_sar,
+    )
 
+    with rasterio.open(filepath) as dataset:
+        raw = dataset.read().transpose(1, 2, 0)
+    stats = {}
+    if model_name == "contrastive":
+        stats_path = DATA_PROCESSED / "normalization_stats.json"
+        if stats_path.exists():
+            import json
 
-def embed_sar_file(filepath: str) -> np.ndarray:
-	"""Load and embed a SAR GeoTIFF file."""
-
-	return embed_array(load_sar_tensor(filepath))
-
-
-def _first_file_in(directory: str) -> str:
-	"""Return the first file found in a directory."""
-
-	import os
-
-	for name in sorted(os.listdir(directory)):
-		path = os.path.join(directory, name)
-		if os.path.isfile(path):
-			return path
-	raise FileNotFoundError(f"No files found in {directory}")
-
-
-if __name__ == "__main__":
-	import os
-
-	optical_file = _first_file_in(os.path.join("data", "optical"))
-	sar_file = _first_file_in(os.path.join("data", "sar"))
-
-	optical_embedding = embed_optical_file(optical_file)
-	sar_embedding = embed_sar_file(sar_file)
-
-	print("optical", optical_embedding.shape, float(np.linalg.norm(optical_embedding)))
-	print("sar", sar_embedding.shape, float(np.linalg.norm(sar_embedding)))
+            stats = json.loads(stats_path.read_text(encoding="utf-8")).get(modality, {})
+    if modality == "sar":
+        if raw.shape[-1] < 8:
+            raise ValueError("SAR GeoTIFF needs all eight So2Sat channel positions")
+        array = preprocess_sar(raw, **stats)
+    elif modality == "optical":
+        if raw.shape[-1] < 10:
+            raise ValueError("Optical GeoTIFF needs the ten Sentinel-2 bands")
+        array = preprocess_optical(raw, **stats)
+    elif modality == "multispectral":
+        if raw.shape[-1] < 10:
+            raise ValueError("Multispectral GeoTIFF needs ten Sentinel-2 bands")
+        array = preprocess_multispectral(raw, **stats)
+    else:
+        raise ValueError(f"Unsupported modality: {modality}")
+    return embed_array(array, modality, model_name)

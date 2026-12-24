@@ -1,106 +1,57 @@
-"""Preprocessing utilities for satellite GeoTIFF tiles.
+"""Dataset-specific preprocessing for So2Sat LCZ42 version 4."""
 
-This module loads Sentinel-2 optical and Sentinel-1 SAR tiles into normalized
-numpy tensors suitable for downstream embedding and retrieval experiments.
-"""
-
-import os
+from __future__ import annotations
 
 import numpy as np
-import rasterio
-from rasterio.enums import Resampling
-
-from src.config import IMG_SIZE
-def _resize_with_rasterio(dataset: rasterio.io.DatasetReader, band_index: int) -> np.ndarray:
-	"""Read and resize one band from a rasterio dataset."""
-
-	return dataset.read(
-		band_index,
-		out_shape=(IMG_SIZE, IMG_SIZE),
-		resampling=Resampling.bilinear,
-	).astype(np.float32)
 
 
-def _normalize_band(band: np.ndarray) -> np.ndarray:
-	"""Normalize a band to [0, 1] using min-max scaling."""
-
-	band_min = float(np.min(band))
-	band_max = float(np.max(band))
-	return ((band - band_min) / (band_max - band_min + 1e-8)).astype(np.float32)
+def _finite_float(array: np.ndarray) -> np.ndarray:
+    values = np.asarray(array, dtype=np.float32)
+    return np.nan_to_num(values, nan=0.0, posinf=0.0, neginf=0.0)
 
 
-def load_optical_tensor(filepath: str) -> np.ndarray:
-	"""Load an optical GeoTIFF as a normalized 3-channel tensor."""
-
-	try:
-		with rasterio.open(filepath) as dataset:
-			band_count = dataset.count
-			if band_count >= 4:
-				selected_indices = [4, 3, 2]
-			else:
-				selected_indices = list(range(1, min(band_count, 3) + 1))
-				while len(selected_indices) < 3:
-					selected_indices.append(selected_indices[-1])
-
-			channels = []
-			for band_index in selected_indices:
-				band = _resize_with_rasterio(dataset, band_index)
-				channels.append(_normalize_band(band))
-
-			tensor = np.stack(channels, axis=0)
-			return tensor.astype(np.float32)
-	except Exception as exc:
-		raise RuntimeError(f"Failed to load optical file: {filepath}") from exc
+def _standardize(chw: np.ndarray, mean=None, std=None) -> np.ndarray:
+    if mean is None or std is None:
+        mean = np.mean(chw, axis=(1, 2), keepdims=True)
+        std = np.std(chw, axis=(1, 2), keepdims=True)
+    mean = np.asarray(mean, dtype=np.float32).reshape(-1, 1, 1)
+    std = np.maximum(np.asarray(std, dtype=np.float32).reshape(-1, 1, 1), 1e-6)
+    return np.clip((chw - mean) / std, -8.0, 8.0).astype(np.float32)
 
 
-def load_sar_tensor(filepath: str) -> np.ndarray:
-	"""Load a SAR GeoTIFF as a normalized 3-channel tensor."""
-
-	try:
-		with rasterio.open(filepath) as dataset:
-			if dataset.count >= 2:
-				vv = _resize_with_rasterio(dataset, 1)
-				vh = _resize_with_rasterio(dataset, 2)
-			else:
-				vv = _resize_with_rasterio(dataset, 1)
-				vh = vv.copy()
-
-			vv_norm = _normalize_band(vv)
-			vh_norm = _normalize_band(vh)
-			diff = np.abs(vv_norm - vh_norm).astype(np.float32)
-
-			tensor = np.stack([vv_norm, vh_norm, diff], axis=0)
-			return tensor.astype(np.float32)
-	except Exception as exc:
-		raise RuntimeError(f"Failed to load SAR file: {filepath}") from exc
+def preprocess_multispectral(sen2, mean=None, std=None) -> np.ndarray:
+    """Return all ten Sentinel-2 channels in CHW layout; source is /10000 reflectance."""
+    chw = _finite_float(sen2).transpose(2, 0, 1)
+    chw = np.clip(chw, 0.0, 2.8)
+    return _standardize(chw, mean, std)
 
 
-def _first_file_in(directory: str) -> str:
-	"""Return the first file found in a directory."""
-
-	for name in sorted(os.listdir(directory)):
-		path = os.path.join(directory, name)
-		if os.path.isfile(path):
-			return path
-	raise FileNotFoundError(f"No files found in {directory}")
+def preprocess_optical(sen2, mean=None, std=None) -> np.ndarray:
+    """Extract RGB in B04, B03, B02 order (So2Sat channels 2, 1, 0)."""
+    rgb = _finite_float(sen2)[..., [2, 1, 0]]
+    rgb = np.clip(rgb, 0.0, 2.8).transpose(2, 0, 1)
+    return _standardize(rgb, mean, std)
 
 
-if __name__ == "__main__":
-	optical_file = _first_file_in(os.path.join("data", "optical"))
-	sar_file = _first_file_in(os.path.join("data", "sar"))
+def preprocess_sar(sen1, mean=None, std=None) -> np.ndarray:
+    """Use Lee-filtered VH and VV intensity (channels 5 and 6, 1-based)."""
+    source = _finite_float(sen1)[..., [4, 5]]
+    source = np.maximum(source, 0.0)
+    caps = np.percentile(source, 99.5, axis=(0, 1), keepdims=True)
+    compressed = np.log1p(np.minimum(source, caps) * 100.0)
+    return _standardize(compressed.transpose(2, 0, 1), mean, std)
 
-	optical_tensor = load_optical_tensor(optical_file)
-	sar_tensor = load_sar_tensor(sar_file)
 
-	print(
-		"optical",
-		optical_tensor.shape,
-		float(optical_tensor.min()),
-		float(optical_tensor.max()),
-	)
-	print(
-		"sar",
-		sar_tensor.shape,
-		float(sar_tensor.min()),
-		float(sar_tensor.max()),
-	)
+def display_rgb(sen2) -> np.ndarray:
+    """Return display-ready RGB float data using robust visualization scaling."""
+    rgb = np.clip(_finite_float(sen2)[..., [2, 1, 0]], 0.0, 2.8)
+    return np.clip(rgb / 0.35, 0, 1).astype(np.float32)
+
+
+def display_sar(sen1) -> np.ndarray:
+    """Render filtered VV/VH intensity as false-color RGB."""
+    pair = np.maximum(_finite_float(sen1)[..., [5, 4]], 0.0)
+    hi = np.maximum(np.percentile(pair, 99.0), 1e-6)
+    gray = np.clip(np.log1p(pair * 100) / np.log1p(hi * 100), 0, 1)
+    return np.stack([gray[..., 0], gray[..., 1], (gray[..., 0] + gray[..., 1]) / 2], axis=-1)
+

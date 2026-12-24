@@ -1,0 +1,24 @@
+name: TerraMatch CI
+
+on:
+  push:
+    branches: [main, terramatch-v2]
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: satellite-retrieval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: satellite-retrieval/requirements.txt
+      - run: python -m pip install --upgrade pip
+      - run: pip install numpy pandas h5py scikit-learn matplotlib torch torchvision faiss-cpu streamlit pytest ruff
+      - run: ruff check app.py src tests scripts
+      - run: pytest -q

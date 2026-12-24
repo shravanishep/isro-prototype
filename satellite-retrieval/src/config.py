@@ -1,23 +1,23 @@
-"""Central configuration for the satellite retrieval prototype.
+"""Shared paths and small project defaults."""
 
-This module defines shared paths, model dimensions, and the runtime device
-selection used across preprocessing, embedding, indexing, and search code.
-"""
+from pathlib import Path
 
-import os
-
-import torch
-
-
-IMG_SIZE = 120
-EMBED_DIM = 512
-OPTICAL_DIR = "data/optical"
-SAR_DIR = "data/sar"
-INDEX_DIR = "data/index"
-OPTICAL_INDEX_PATH = "data/index/optical.faiss"
-SAR_INDEX_PATH = "data/index/sar.faiss"
-OPTICAL_META_PATH = "data/index/optical_meta.json"
-SAR_META_PATH = "data/index/sar_meta.json"
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-
-os.makedirs(INDEX_DIR, exist_ok=True)
+ROOT = Path(__file__).resolve().parents[1]
+DATA_RAW = ROOT / "data" / "raw"
+DATA_PROCESSED = ROOT / "data" / "processed"
+ARTIFACTS = ROOT / "artifacts"
+MODEL_DIR = ARTIFACTS / "models"
+INDEX_DIR = ARTIFACTS / "indexes"
+METRICS_DIR = ARTIFACTS / "metrics"
+FIGURES_DIR = ARTIFACTS / "figures"
+IMG_SIZE = 32
+EMBED_DIM = 128
+BASELINE_EMBED_DIM = 512
+MODALITIES = ("optical", "sar", "multispectral")
+CLASS_NAMES = (
+    "Compact high-rise", "Compact mid-rise", "Compact low-rise",
+    "Open high-rise", "Open mid-rise", "Open low-rise",
+    "Lightweight low-rise", "Large low-rise", "Sparsely built",
+    "Heavy industry", "Dense trees", "Scattered trees", "Bush, scrub",
+    "Low plants", "Bare rock or paved", "Bare soil or sand", "Water",
+)

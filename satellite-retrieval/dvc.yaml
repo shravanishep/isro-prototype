@@ -1,0 +1,48 @@
+stages:
+  prepare:
+    cmd: python -m scripts.prepare_data
+    deps:
+      - scripts/prepare_data.py
+      - src/dataset.py
+      - data/raw/validation.h5.gz
+      - data/raw/testing.h5.gz
+    outs:
+      - data/processed/manifest.jsonl
+      - data/processed/split_summary.json
+  train:
+    cmd: python -m src.train --epochs ${training.epochs} --batch-size ${training.batch_size} --learning-rate ${training.learning_rate} --weight-decay ${training.weight_decay} --temperature ${training.temperature} --patience ${training.patience} --seed ${seed}
+    deps:
+      - src/train.py
+      - src/models.py
+      - src/preprocess.py
+      - data/processed/manifest.jsonl
+    params:
+      - training
+      - seed
+    outs:
+      - artifacts/models/contrastive_cnn.pt
+      - artifacts/models/training_history.json
+      - data/processed/normalization_stats.json
+  index:
+    cmd: python -m src.build_index --model ${index.model} --split ${index.split} --batch-size ${index.batch_size}
+    deps:
+      - src/build_index.py
+      - artifacts/models/contrastive_cnn.pt
+      - data/processed/manifest.jsonl
+      - data/processed/normalization_stats.json
+    params:
+      - index
+    outs:
+      - artifacts/indexes
+  evaluate:
+    cmd: python -m src.evaluate --batch-size ${evaluation.batch_size}
+    deps:
+      - src/evaluate.py
+      - artifacts/models/contrastive_cnn.pt
+      - data/processed/manifest.jsonl
+      - data/processed/normalization_stats.json
+    params:
+      - evaluation
+    metrics:
+      - artifacts/metrics/evaluation_results.json:
+          cache: false

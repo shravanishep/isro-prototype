@@ -1,0 +1,19 @@
+seed: 42
+dataset:
+  raw_dir: data/raw
+  train_fraction: 0.8
+training:
+  epochs: 8
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  temperature: 0.1
+  patience: 3
+  max_samples: null
+index:
+  model: contrastive
+  split: test
+  batch_size: 64
+evaluation:
+  batch_size: 64
+  max_test_samples: null

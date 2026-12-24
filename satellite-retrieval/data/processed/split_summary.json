@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "method": "stratified random split of original validation file; custom experimental split",
+  "counts": {
+    "train": 19295,
+    "validation": 4824,
+    "test": 24188
+  },
+  "spatial_group_metadata_used": false
+}
