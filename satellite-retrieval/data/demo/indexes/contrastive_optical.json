@@ -1,0 +1,578 @@
+[
+  {
+    "sample_id": "testing:000000",
+    "label": 16,
+    "class_name": "Water",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 0,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000001",
+    "label": 9,
+    "class_name": "Heavy industry",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 1,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000002",
+    "label": 8,
+    "class_name": "Sparsely built",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 2,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000003",
+    "label": 16,
+    "class_name": "Water",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 3,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000004",
+    "label": 7,
+    "class_name": "Large low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 4,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000005",
+    "label": 12,
+    "class_name": "Bush, scrub",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 5,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000006",
+    "label": 2,
+    "class_name": "Compact low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 6,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000007",
+    "label": 2,
+    "class_name": "Compact low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 7,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000008",
+    "label": 11,
+    "class_name": "Scattered trees",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 8,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000009",
+    "label": 10,
+    "class_name": "Dense trees",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 9,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000010",
+    "label": 5,
+    "class_name": "Open low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 10,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000011",
+    "label": 5,
+    "class_name": "Open low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 11,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000012",
+    "label": 0,
+    "class_name": "Compact high-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 12,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000013",
+    "label": 13,
+    "class_name": "Low plants",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 13,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000014",
+    "label": 13,
+    "class_name": "Low plants",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 14,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000015",
+    "label": 13,
+    "class_name": "Low plants",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 15,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000016",
+    "label": 10,
+    "class_name": "Dense trees",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 16,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000017",
+    "label": 6,
+    "class_name": "Lightweight low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 17,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000018",
+    "label": 7,
+    "class_name": "Large low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 18,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000019",
+    "label": 16,
+    "class_name": "Water",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 19,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000020",
+    "label": 12,
+    "class_name": "Bush, scrub",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 20,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000021",
+    "label": 4,
+    "class_name": "Open mid-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 21,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000022",
+    "label": 8,
+    "class_name": "Sparsely built",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 22,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000023",
+    "label": 8,
+    "class_name": "Sparsely built",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 23,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000024",
+    "label": 16,
+    "class_name": "Water",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 24,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000025",
+    "label": 7,
+    "class_name": "Large low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 25,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000026",
+    "label": 7,
+    "class_name": "Large low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 26,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000027",
+    "label": 12,
+    "class_name": "Bush, scrub",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 27,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000028",
+    "label": 2,
+    "class_name": "Compact low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 28,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000029",
+    "label": 5,
+    "class_name": "Open low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 29,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000030",
+    "label": 8,
+    "class_name": "Sparsely built",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 30,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000031",
+    "label": 2,
+    "class_name": "Compact low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 31,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000032",
+    "label": 3,
+    "class_name": "Open high-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 32,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000033",
+    "label": 3,
+    "class_name": "Open high-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 33,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000034",
+    "label": 2,
+    "class_name": "Compact low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 34,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000035",
+    "label": 3,
+    "class_name": "Open high-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 35,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000036",
+    "label": 16,
+    "class_name": "Water",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 36,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000037",
+    "label": 3,
+    "class_name": "Open high-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 37,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000038",
+    "label": 1,
+    "class_name": "Compact mid-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 38,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000039",
+    "label": 2,
+    "class_name": "Compact low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 39,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000040",
+    "label": 7,
+    "class_name": "Large low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 40,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000041",
+    "label": 3,
+    "class_name": "Open high-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 41,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000042",
+    "label": 13,
+    "class_name": "Low plants",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 42,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000043",
+    "label": 9,
+    "class_name": "Heavy industry",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 43,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000044",
+    "label": 7,
+    "class_name": "Large low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 44,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000045",
+    "label": 7,
+    "class_name": "Large low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 45,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000046",
+    "label": 13,
+    "class_name": "Low plants",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 46,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000047",
+    "label": 5,
+    "class_name": "Open low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 47,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000048",
+    "label": 2,
+    "class_name": "Compact low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 48,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000049",
+    "label": 16,
+    "class_name": "Water",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 49,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000050",
+    "label": 7,
+    "class_name": "Large low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 50,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000051",
+    "label": 16,
+    "class_name": "Water",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 51,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000052",
+    "label": 3,
+    "class_name": "Open high-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 52,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000053",
+    "label": 16,
+    "class_name": "Water",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 53,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000054",
+    "label": 13,
+    "class_name": "Low plants",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 54,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000055",
+    "label": 10,
+    "class_name": "Dense trees",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 55,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000056",
+    "label": 9,
+    "class_name": "Heavy industry",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 56,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000057",
+    "label": 13,
+    "class_name": "Low plants",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 57,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000058",
+    "label": 2,
+    "class_name": "Compact low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 58,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000059",
+    "label": 4,
+    "class_name": "Open mid-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 59,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000060",
+    "label": 16,
+    "class_name": "Water",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 60,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000061",
+    "label": 3,
+    "class_name": "Open high-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 61,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000062",
+    "label": 7,
+    "class_name": "Large low-rise",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 62,
+    "model_version": "contrastive"
+  },
+  {
+    "sample_id": "testing:000063",
+    "label": 16,
+    "class_name": "Water",
+    "modality": "optical",
+    "source": "data/demo/so2sat_test_64.h5",
+    "sample_index": 63,
+    "model_version": "contrastive"
+  }
+]

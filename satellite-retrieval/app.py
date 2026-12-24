@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import time
+from html import escape
 
 import numpy as np
 import pandas as pd
@@ -21,7 +22,6 @@ from src.config import (
 from src.demo import (
     demo_gallery_available,
     load_demo_gallery,
-    read_demo_image,
     search_demo,
 )
 from src.preprocess import (
@@ -54,9 +54,15 @@ st.sidebar.caption("Sentinel-1 + Sentinel-2 retrieval")
 @st.cache_data(show_spinner=False)
 def load_manifest():
     path = DATA_PROCESSED / "manifest.jsonl"
+    if not path.exists() and demo_gallery_available():
+        path = ROOT / "data" / "demo" / "manifest.jsonl"
     if not path.exists():
         return []
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+
+
+def using_deployment_demo():
+    return not (DATA_PROCESSED / "manifest.jsonl").exists() and demo_gallery_available()
 
 
 @st.cache_resource(show_spinner=False)
@@ -84,6 +90,8 @@ def get_index(model_name, modality):
 
 def indexed_count(model_name, modality):
     path = INDEX_DIR / f"{model_name}_{modality}.json"
+    if not path.exists() and using_deployment_demo():
+        path = ROOT / "data" / "demo" / "indexes" / f"{model_name}_{modality}.json"
     if not path.exists():
         return None
     try:
@@ -93,62 +101,79 @@ def indexed_count(model_name, modality):
 
 
 def read_pair(row):
+    from pathlib import Path
+
     import h5py
 
-    with h5py.File(row["source"], "r", swmr=True) as handle:
+    source = Path(row["source"])
+    if not source.is_absolute():
+        source = ROOT / source
+    with h5py.File(source, "r", swmr=True) as handle:
         return handle["sen1"][row["index"]], handle["sen2"][row["index"]]
 
 
 @st.cache_resource(show_spinner=False)
-def get_demo_gallery(modality):
-    return load_demo_gallery(modality)
+def get_demo_gallery(model_name, modality):
+    return load_demo_gallery(model_name, modality)
 
 
-@st.cache_data(show_spinner=False)
-def get_demo_image(filepath, modality):
-    return read_demo_image(filepath, modality)
-
-
-def render_demo_retrieval():
+def render_demo_retrieval(candidates):
     st.info(
-        "This deployment is using the bundled synthetic 40-pair gallery. "
-        "It demonstrates optical/SAR retrieval without downloading the full So2Sat dataset."
+        "This cloud demo uses 64 paired samples from the real So2Sat-LCZ42 test split. "
+        "The full 24,188-sample test gallery stays in the local MLOps workspace."
     )
-    controls = st.columns(3)
-    query_modality = controls[0].selectbox("Query sensor", ("optical", "sar"))
-    target_modality = controls[1].selectbox("Find matches in", ("sar", "optical"))
-    top_k = controls[2].segmented_control("Results", [5, 10], default=5)
-
-    _, query_metadata = get_demo_gallery(query_modality)
+    controls = st.columns(4)
+    query_modality = controls[0].selectbox("Query sensor", MODALITIES)
+    target_modality = controls[1].selectbox("Find matches in", MODALITIES)
+    model_name = controls[2].selectbox("Model", ["contrastive", "baseline"])
+    top_k = controls[3].segmented_control("Results", [5, 10], default=5)
+    if model_name == "contrastive":
+        st.warning("The available contrastive checkpoint is a one-epoch smoke run; use these results to demonstrate the workflow, not model quality.")
     selected = st.selectbox(
-        "Synthetic sample",
-        range(len(query_metadata)),
-        format_func=lambda i: f"{query_metadata[i]['class_name']} · {query_metadata[i]['sample_id']}",
+        "So2Sat test sample",
+        range(len(candidates)),
+        format_func=lambda i: f"{candidates[i]['class_name']} · {candidates[i]['sample_id']}",
     )
-    results = search_demo(query_modality, selected, target_modality, top_k or 5)
+    row = candidates[selected]
+    _, query_metadata = get_demo_gallery(model_name, query_modality)
+    query_position = next(i for i, item in enumerate(query_metadata) if item["sample_id"] == row["sample_id"])
+    results = search_demo(model_name, query_modality, query_position, target_modality, top_k or 5)
+    sen1, sen2 = read_pair(row)
+    query_array = sen1 if query_modality == "sar" else sen2
 
     query_col, result_col = st.columns([1, 3])
     with query_col:
         st.subheader("Query")
-        st.image(
-            get_demo_image(query_metadata[selected]["source"], query_modality),
-            caption=f"{query_modality.title()} · {query_metadata[selected]['class_name']}",
-            width="stretch",
-        )
+        show_sample(query_array, query_modality, f"{query_modality.title()} · {row['class_name']}")
     with result_col:
         st.subheader("Ranked matches")
-        st.caption("Precomputed ResNet18 features · synthetic demonstration data")
+        st.caption(f"{model_name.title()} embeddings · So2Sat-LCZ42 · 64-sample cloud gallery")
         tiles = st.columns(min(5, len(results))) if results else []
         for position, result in enumerate(results):
+            target_sar, target_optical = read_pair(
+                {"source": result["source"], "index": result["sample_index"]}
+            )
+            target_array = target_sar if target_modality == "sar" else target_optical
             with tiles[position % len(tiles)]:
-                st.image(
-                    get_demo_image(result["source"], target_modality),
-                    caption=f"Rank {position + 1} · {result['class_name']}",
-                    width="stretch",
-                )
+                show_sample(target_array, target_modality, f"Rank {position + 1} · {result['class_name']}")
                 st.metric("Cosine similarity", f"{result['similarity']:.4f}")
 
-    st.caption("Upload and three-sensor search need the full So2Sat data and model artifacts.")
+    st.caption("The selected query uses its stored embedding, so cloud search does not need the training checkpoint.")
+
+
+def render_progress_groups(frame, metric):
+    max_value = max(float(frame[metric].max()), 1e-9)
+    for direction, group in frame.groupby("direction", sort=False):
+        st.markdown(f"**{escape(str(direction))}**")
+        columns = st.columns(max(1, len(group)))
+        for column, (_, row) in zip(columns, group.iterrows()):
+            value = float(row[metric])
+            column.caption(f"{row['model']}: {value:.3f}")
+            column.progress(min(100, max(0, round(value / max_value * 100))))
+
+
+def render_html_table(frame):
+    st.markdown(frame.to_html(index=False, escape=True, float_format=lambda value: f"{value:.3f}"), unsafe_allow_html=True)
 
 
 def normalization_stats(model_name):
@@ -196,14 +221,14 @@ if page == "Home":
     st.title("TerraMatch", icon=":material/satellite_alt:")
     st.write("Find similar places across satellite sensors using paired Sentinel-1 and Sentinel-2 imagery.")
     manifest = load_manifest()
-    if not manifest and demo_gallery_available():
-        _, demo_metadata = get_demo_gallery("optical")
+    if using_deployment_demo():
+        _, demo_metadata = get_demo_gallery("contrastive", "optical")
         cols = st.columns(4)
         cols[0].metric("Gallery", "Ready")
-        cols[1].metric("Synthetic pairs", f"{len(demo_metadata):,}")
-        cols[2].metric("Sensors", "2")
+        cols[1].metric("So2Sat pairs", f"{len(demo_metadata):,}")
+        cols[2].metric("Sensors", "3")
         cols[3].metric("Search", "Ready")
-        st.info("This deployment starts in demo mode with a small synthetic gallery. Full So2Sat data can be added for the complete three-sensor workflow.")
+        st.info("This deployment uses a small real So2Sat-LCZ42 test subset. The full dataset remains in the local MLOps workspace.")
     else:
         counts = pd.Series([row["split"] for row in manifest]).value_counts() if manifest else pd.Series(dtype=int)
         cols = st.columns(4)
@@ -213,10 +238,10 @@ if page == "Home":
         cols[3].metric("Modalities", "3")
     st.subheader("How retrieval works")
     with st.container(border=True):
-        if not manifest and demo_gallery_available():
-            st.write("1. Choose a synthetic optical or SAR sample.")
-            st.write("2. Reuse its precomputed ResNet18 feature vector.")
-            st.write("3. Search the other sensor’s FAISS gallery and inspect the ranked matches.")
+        if using_deployment_demo():
+            st.write("1. Choose a paired So2Sat test sample and sensor.")
+            st.write("2. Reuse its stored baseline or contrastive embedding.")
+            st.write("3. Search the target sensor’s FAISS gallery and inspect the ranked matches.")
         else:
             st.write("1. Select a paired sample or upload compatible multi-band data.")
             st.write("2. Encode it with the ResNet18 baseline or trained contrastive CNN.")
@@ -234,11 +259,11 @@ if page == "Home":
 elif page == "Image retrieval":
     st.title("Image retrieval", icon=":material/search:")
     candidates = [row for row in load_manifest() if row["split"] == "test"]
+    if using_deployment_demo():
+        render_demo_retrieval(candidates)
+        st.stop()
     if not candidates:
-        if demo_gallery_available():
-            render_demo_retrieval()
-        else:
-            st.info("Prepare the local dataset first: python -m scripts.prepare_data")
+        st.info("Prepare the local dataset first: python -m scripts.prepare_data")
         st.stop()
 
     control_cols = st.columns(4)
@@ -340,37 +365,21 @@ elif page == "Dataset explorer":
     st.title("Dataset explorer", icon=":material/travel_explore:")
     manifest = load_manifest()
     if not manifest:
-        if demo_gallery_available():
-            st.info("Showing the bundled synthetic gallery. The full dataset explorer appears when the So2Sat manifest is available.")
-            _, optical_metadata = get_demo_gallery("optical")
-            _, sar_metadata = get_demo_gallery("sar")
-            selected = st.selectbox(
-                "Sample",
-                range(len(optical_metadata)),
-                format_func=lambda i: f"{optical_metadata[i]['class_name']} · {optical_metadata[i]['sample_id']}",
-            )
-            sample_id = optical_metadata[selected]["sample_id"]
-            sar_item = next(item for item in sar_metadata if item["sample_id"] == sample_id)
-            left, right = st.columns(2)
-            left.image(
-                get_demo_image(optical_metadata[selected]["source"], "optical"),
-                caption="Synthetic optical preview",
-                width="stretch",
-            )
-            right.image(
-                get_demo_image(sar_item["source"], "sar"),
-                caption="Paired synthetic SAR preview",
-                width="stretch",
-            )
-        else:
-            st.info("Dataset manifest not found. Run python -m scripts.prepare_data.")
+        st.info("Dataset manifest not found. Run python -m scripts.prepare_data.")
     else:
         frame = pd.DataFrame(manifest)
-        counts = frame.groupby("split").size().rename("samples").to_frame()
+        counts = frame.groupby("split").size()
         distribution = frame.groupby(["split", "class_name"]).size().rename("samples").reset_index()
-        left, right = st.columns([1, 3])
-        left.dataframe(counts, width="stretch")
-        right.bar_chart(distribution.pivot(index="class_name", columns="split", values="samples").fillna(0))
+        count_columns = st.columns(max(1, len(counts)))
+        for column, (split, count) in zip(count_columns, counts.items()):
+            column.metric(split.title(), f"{count:,} samples")
+        st.subheader("Class distribution")
+        chosen_split = st.selectbox("Split", sorted(distribution["split"].unique()))
+        split_rows = distribution[distribution["split"] == chosen_split]
+        largest_class = max(int(split_rows["samples"].max()), 1)
+        for _, item in split_rows.iterrows():
+            st.caption(f"{item['class_name']} · {int(item['samples']):,}")
+            st.progress(round(int(item["samples"]) / largest_class * 100))
         st.subheader("Paired sensor previews")
         options = [row for row in manifest if row["split"] in ("train", "validation", "test")]
         selected = st.selectbox(
@@ -405,28 +414,32 @@ elif page == "Model performance":
                 )
         detail = frame[~frame["direction"].str.startswith("aggregate")]
         st.subheader("F1@5 by retrieval direction")
-        st.bar_chart(detail.pivot(index="direction", columns="model", values="f1@5"))
+        render_progress_groups(detail, "f1@5")
         st.subheader("Precision, recall, and mAP@10")
-        st.dataframe(
-            detail[["direction", "model", "precision@10", "recall@10", "map@10"]],
-            width="stretch",
-            hide_index=True,
-        )
+        render_html_table(detail[["direction", "model", "precision@10", "recall@10", "map@10"]])
         st.subheader("End-to-end latency")
-        st.bar_chart(detail.pivot(index="direction", columns="model", values="average_end_to_end_seconds"))
+        render_progress_groups(detail, "average_end_to_end_seconds")
         history_path = ARTIFACTS / "models" / "training_history.json"
+        if using_deployment_demo() and not history_path.exists():
+            history_path = ROOT / "data/demo/models/training_history.json"
         if history_path.exists():
             st.subheader("Training history")
-            st.line_chart(pd.DataFrame(json.loads(history_path.read_text(encoding="utf-8"))).set_index("epoch"))
+            history = pd.DataFrame(json.loads(history_path.read_text(encoding="utf-8")))
+            render_html_table(history)
 
 else:
     st.title("MLOps overview", icon=":material/account_tree:")
     summary_path = DATA_PROCESSED / "split_summary.json"
-    st.write(f"Dataset: So2Sat-LCZ42 v4 · manifest {'ready' if (DATA_PROCESSED / 'manifest.jsonl').exists() else 'missing'}")
-    st.write(f"Contrastive checkpoint: {'available' if (ARTIFACTS / 'models/contrastive_cnn.pt').exists() else 'not trained'}")
-    st.write(f"Training history: {'available' if (ARTIFACTS / 'models/training_history.json').exists() else 'not available'}")
+    manifest_status = "ready" if (DATA_PROCESSED / "manifest.jsonl").exists() else "demo ready" if using_deployment_demo() else "missing"
+    checkpoint_available = (ARTIFACTS / "models/contrastive_cnn.pt").exists() or (ROOT / "data/demo/models/contrastive_cnn.pt").exists()
+    st.write(f"Dataset: So2Sat-LCZ42 v4 · manifest {manifest_status}")
+    st.write(f"Contrastive checkpoint: {'available' if checkpoint_available else 'not trained'}")
+    history_available = (ARTIFACTS / "models/training_history.json").exists() or (ROOT / "data/demo/models/training_history.json").exists()
+    st.write(f"Training history: {'available' if history_available else 'not available'}")
     st.write(f"Evaluation: {'available' if (ARTIFACTS / 'metrics/evaluation_results.json').exists() else 'not available'}")
     st.write(f"DVC pipeline: {'configured' if (ROOT / 'dvc.yaml').exists() else 'missing'}")
     st.write(f"MLflow local database: {'available' if (ROOT / 'mlflow.db').exists() else 'no local runs yet'}")
     if summary_path.exists():
+        if using_deployment_demo():
+            st.info("Cloud retrieval uses the packaged 64-sample So2Sat test subset; the split summary below describes the full local experiment.")
         st.json(json.loads(summary_path.read_text(encoding="utf-8")))

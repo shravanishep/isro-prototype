@@ -1,4 +1,4 @@
-"""Small, tracked synthetic gallery used by lightweight Streamlit deployments."""
+"""Small, real So2Sat test gallery used by Streamlit deployments."""
 
 from __future__ import annotations
 
@@ -6,93 +6,67 @@ import json
 from pathlib import Path
 
 import faiss
-import numpy as np
 
 from src.config import ROOT
 from src.search import search
 
-DEMO_DATA = ROOT / "data"
-DEMO_INDEX = DEMO_DATA / "index"
-DEMO_MODALITIES = ("optical", "sar")
+DEMO_DIR = ROOT / "data" / "demo"
+DEMO_INDEX_DIR = DEMO_DIR / "indexes"
+DEMO_MODELS = ("baseline", "contrastive")
+DEMO_MODALITIES = ("optical", "sar", "multispectral")
 
 
 def demo_gallery_available() -> bool:
-    """Return whether both prebuilt demo indexes and their metadata exist."""
-    return all(
-        (DEMO_INDEX / f"{modality}{suffix}").is_file()
-        for modality in DEMO_MODALITIES
-        for suffix in (".faiss", "_meta.json")
-    )
+    """Check that the sample manifest, HDF5 pair, and all indexes are packaged."""
+    needed = [DEMO_DIR / "manifest.jsonl", DEMO_DIR / "so2sat_test_64.h5"]
+    for model_name in DEMO_MODELS:
+        for modality in DEMO_MODALITIES:
+            stem = f"{model_name}_{modality}"
+            needed.extend((DEMO_INDEX_DIR / f"{stem}.faiss", DEMO_INDEX_DIR / f"{stem}.json"))
+    return all(path.is_file() for path in needed)
 
 
-def load_demo_gallery(modality: str):
-    """Load a legacy demo index and adapt its metadata to the current search API."""
-    if modality not in DEMO_MODALITIES:
-        raise ValueError(f"Demo gallery does not include {modality!r}")
+def load_demo_gallery(model_name: str, modality: str):
+    """Load a compact versioned FAISS gallery and its portable metadata."""
+    if model_name not in DEMO_MODELS or modality not in DEMO_MODALITIES:
+        raise ValueError("Unknown demo model or modality")
 
-    index_path = DEMO_INDEX / f"{modality}.faiss"
-    metadata_path = DEMO_INDEX / f"{modality}_meta.json"
+    stem = f"{model_name}_{modality}"
+    index_path = DEMO_INDEX_DIR / f"{stem}.faiss"
+    metadata_path = DEMO_INDEX_DIR / f"{stem}.json"
     if not index_path.is_file() or not metadata_path.is_file():
-        raise FileNotFoundError(f"The {modality} demo gallery is not available")
+        raise FileNotFoundError(f"The {model_name}/{modality} demo gallery is missing")
 
     index = faiss.read_index(str(index_path))
-    raw_metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-    if index.ntotal != len(raw_metadata):
-        raise ValueError(f"The {modality} demo index and metadata counts differ")
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    if index.ntotal != len(metadata):
+        raise ValueError(f"The {model_name}/{modality} demo index and metadata counts differ")
+    if any(
+        item.get("modality") != modality or item.get("model_version") != model_name
+        for item in metadata
+    ):
+        raise ValueError(f"The {model_name}/{modality} demo metadata version is invalid")
 
-    metadata = []
-    tile_suffix = "opt" if modality == "optical" else "sar"
-    for item in raw_metadata:
-        tile_name = item["tile_name"]
-        sample_id = tile_name.removesuffix(f"_{tile_suffix}")
-        class_name = sample_id.split("_")[0].replace("-", " ").title()
-        relative_path = item["filepath"].replace("\\", "/")
-        metadata.append(
-            {
-                "sample_id": sample_id,
-                "sample_index": int(item["id"]),
-                "label": class_name,
-                "class_name": class_name,
-                "modality": modality,
-                "model_version": "baseline",
-                "source": str(ROOT / Path(relative_path)),
-                "tile_name": tile_name,
-            }
-        )
+    for item in metadata:
+        source = Path(item["source"])
+        if not source.is_absolute():
+            item["source"] = str(ROOT / source)
     return index, metadata
 
 
-def search_demo(query_modality: str, query_position: int, target_modality: str, top_k: int = 5):
-    """Search the tracked demo gallery using a precomputed ResNet embedding."""
-    query_index, query_metadata = load_demo_gallery(query_modality)
-    target_index, target_metadata = load_demo_gallery(target_modality)
+def search_demo(
+    model_name: str,
+    query_modality: str,
+    query_position: int,
+    target_modality: str,
+    top_k: int = 5,
+):
+    """Search the real So2Sat demo gallery with a precomputed sample embedding."""
+    query_index, query_metadata = load_demo_gallery(model_name, query_modality)
+    target_index, target_metadata = load_demo_gallery(model_name, target_modality)
     if query_position < 0 or query_position >= len(query_metadata):
         raise IndexError("Selected demo sample is outside the query gallery")
 
     query_vector = query_index.reconstruct(query_position)
     exclude_id = query_metadata[query_position]["sample_id"] if query_modality == target_modality else None
     return search(target_index, target_metadata, query_vector, top_k, exclude_id)
-
-
-def read_demo_image(filepath: str, modality: str) -> np.ndarray:
-    """Read a tracked synthetic GeoTIFF and return an RGB preview."""
-    import rasterio
-
-    with rasterio.open(filepath) as dataset:
-        data = dataset.read().astype(np.float32)
-
-    if modality == "optical":
-        channels = data[[3, 2, 1]] if data.shape[0] >= 4 else data[:3]
-    elif modality == "sar":
-        vv = data[0]
-        vh = data[1] if data.shape[0] > 1 else vv
-        channels = np.stack((vv, vh, np.abs(vv - vh)))
-    else:
-        raise ValueError(f"Unsupported demo modality: {modality}")
-
-    previews = []
-    for channel in channels:
-        low, high = np.nanmin(channel), np.nanmax(channel)
-        scaled = (channel - low) / max(float(high - low), 1e-8)
-        previews.append((np.nan_to_num(scaled) * 255).clip(0, 255).astype(np.uint8))
-    return np.stack(previews, axis=-1)

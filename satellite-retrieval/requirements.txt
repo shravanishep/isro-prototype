@@ -1,5 +1,6 @@
 numpy>=1.26,<2.0
 pandas>=2.2
 faiss-cpu>=1.9,<2
+h5py>=3.11
 streamlit>=1.40
 rasterio>=1.4

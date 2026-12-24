@@ -52,7 +52,7 @@ Preparation checks disk space, extracts beside the original archives, validates 
 
 ## Deploy on Streamlit Community Cloud
 
-Choose branch `terramatch-v2` and main file `satellite-retrieval/app.py`. The app uses its nearby lightweight `requirements.txt` and opens with a built-in synthetic 40-pair optical/SAR gallery, so the deployed demo does not depend on the local multi-gigabyte So2Sat files. Full three-modality search and multi-band uploads require deploying the corresponding model, index, and dataset artifacts through a shared storage service.
+Choose branch `main` (or `terramatch-v2`) and main file `satellite-retrieval/app.py`. The app uses its nearby lightweight `requirements.txt` and opens with a 64-record So2Sat-LCZ42 v4 test subset and precomputed FAISS indexes. The full 24,188-record test gallery and training archives stay in the local MLOps workspace.
 
 All seven directions are supported: Optical→Optical, SAR→SAR, Multispectral→Multispectral, Optical→SAR, SAR→Optical, Optical→Multispectral, and Multispectral→Optical. Same-modal search excludes the query sample. Cross-modal search includes its paired counterpart; relevance is matching LCZ class, not sample identity. Cosine similarity is not a probability.
 
